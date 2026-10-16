@@ -16,7 +16,7 @@ Inputs:
         — city-level NEV (including the "Other" rows)
     2023各省市新能源汽车保有量（截图识别）.csv in the same folder
         (2023 NEV stock by province and city, transcribed from screenshots)
-        — the 2023 values, transcribed from screenshots by script 40 and checked against the provincial totals
+        — the 2023 values, transcribed from screenshots; script 40 checks them against the provincial totals
     outputs/26_省级空气质量构建过程.xlsx (provincial air-quality build steps), sheet "03_城市年评价值"
         (city annual assessment values) — city annual PM2.5/PM10/O3/NO2/SO2/CO, rows with `纳入省级聚合` true only
         (built by earlier-stage preprocessing that is not part of this release; see data/DATA.md)
@@ -89,7 +89,7 @@ def norm(name: str) -> str:
 
 
 def load_nev_city(year: int) -> pd.DataFrame:
-    if year == 2023:   # table transcribed from screenshots (script 40); matches every provincial total exactly
+    if year == 2023:   # table transcribed from screenshots, checked by script 40; matches every provincial total
         d = pd.read_csv(RAW / "2023各省市新能源汽车保有量（截图识别）.csv")[["序号", "省份", "城市", "保有量"]]
         d.columns = ["a", "省", "市", "保有量"]
     else:

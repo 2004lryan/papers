@@ -23,6 +23,17 @@ faster, by 84.6%. By 2020 the NO₂ gradient had completed 77% (95% interval 47%
 contraction and the national electric fleet 18% of its growth. In fixed-effects regressions the fleet–exposure
 interaction was no longer detected once an exposure-specific trend was admitted.
 
+## Getting the code
+
+The code is the folder `009within-city-no2-gradients` of the repository `2004lryan/papers`:
+
+```bash
+git clone https://github.com/2004lryan/papers.git
+cd papers/009within-city-no2-gradients
+```
+
+Paths in this README are relative to this folder.
+
 ## Repository structure
 
 ```
@@ -37,7 +48,7 @@ interaction was no longer detected once an exposure-specific trend was admitted.
 
 ## Scripts
 
-`code/01_export_utils.py` holds the shared paths (`data/`, `outputs/`, `logs/` under the repository root) and the
+`code/01_export_utils.py` holds the shared paths (`data/`, `outputs/`, `logs/` under this folder) and the
 workbook, figure and log helpers that every script loads.
 
 | Step | Script | What it does |
@@ -84,7 +95,7 @@ python code/fetch_datasets.py --list     # paths and checksums of the tables the
 python code/fetch_datasets.py --verify   # after placing the tables under data/ and outputs/
 ```
 
-Run every command from the repository root. The scripts find `data/`, `outputs/` and `logs/` from their own location,
+Run every command from this folder. The scripts find `data/`, `outputs/` and `logs/` from their own location,
 but the download caches of scripts 42, 45 and 66 (under `data/raw/`, not tracked) are relative to the working
 directory.
 
@@ -115,7 +126,9 @@ columns and its checksum differs from `data/DATA.md`. Some sources, such as the 
 are live, so a rebuild will not in general reproduce the published checksums. Four inputs come from earlier-stage
 preprocessing that is not included here, and 32, 37 and 40 read the vehicle-stock package placed under
 `data/raw/公安部口径-新能源汽车保有量-2017_2023/` (the docstring of script 32 lists the package files the scripts
-use). The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
+use). The 2023 city values were transcribed by hand from three table images in the package into
+`2023各省市新能源汽车保有量（截图识别）.csv` in the same folder, which script 37 reads and script 40 checks against the
+provincial totals. The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
 Security basis, downloaded on 2 September 2026 from a public source under the folder name
 `【2017-2023】新能源汽车保有量数据(各省市)`; no stable address is recorded for that download, and script 32 checks the
 package against the national totals the ministry publishes. It matches the compilation sold by Xingyuan Data

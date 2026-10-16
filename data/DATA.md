@@ -14,7 +14,7 @@ the SHA-256 of every file it finds. The 16-character prefixes are those printed 
 | Station register with coordinates | `data/国控站点元数据.csv` | code/43_fetch_station_metadata.py | 1601 x 7 | `29964754dfafcac0` | [`docs/station-register-datasheet.md`](../docs/station-register-datasheet.md) |
 | Built-up exposure at 500 m and 1000 m | `data/站点建成区暴露.csv` | code/45_station_builtup_exposure.py | 1601 x 11 | `3acbc9f46a30fe6c` | [`docs/builtup-exposure-datasheet.md`](../docs/builtup-exposure-datasheet.md) |
 | Provincial new energy vehicle stock, 2017-2023 | `data/省级新能源汽车保有量-公安部口径-2017_2023.csv` | code/32_integrate_nev_stock.py | 217 x 5 | `36f46632fc39ec64` | [`docs/provincial-nev-stock-datasheet.md`](../docs/provincial-nev-stock-datasheet.md) |
-| City panel with vehicle stock, 2017-2023 | `data/城市面板-2017_2023.csv` | code/37_build_city_panel.py (2023 values from code/40_transcribe_2023_city_nev.py) | 2333 x 30 | `10876f2b75a9d404` | [`docs/city-vehicle-stock-datasheet.md`](../docs/city-vehicle-stock-datasheet.md) |
+| City panel with vehicle stock, 2017-2023 | `data/城市面板-2017_2023.csv` | code/37_build_city_panel.py (2023 values transcribed from the package images, checked by code/40_transcribe_2023_city_nev.py) | 2333 x 30 | `10876f2b75a9d404` | [`docs/city-vehicle-stock-datasheet.md`](../docs/city-vehicle-stock-datasheet.md) |
 | City covariates, 2017-2023 | `data/国家统计局-城市级协变量-2017_2023.csv` | code/49_fetch_city_covariates.py | 252 x 12 | `c48c50578c424e0a` | [`docs/city-covariates-datasheet.md`](../docs/city-covariates-datasheet.md) |
 | Provincial covariates, 2017-2023 | `data/建模面板-2017_2023.csv` | an earlier-stage preprocessing script that is not part of this release | 217 x 100 | `e2c47e5c9643c2e2` | [`docs/provincial-covariates-datasheet.md`](../docs/provincial-covariates-datasheet.md) |
 | City meteorology, 2015-2024 (workbook) | `outputs/29_气象构建过程.xlsx` (sheet `02_城市年值`) | code/29_fetch_provincial_meteorology.py | 3370 x 9 | `cadf7cd91a6f2d84` | [`docs/city-meteorology-datasheet.md`](../docs/city-meteorology-datasheet.md) |
@@ -32,6 +32,13 @@ the SHA-256 of every file it finds. The 16-character prefixes are those printed 
 | National Bureau of Statistics, https://data.stats.gov.cn | city covariates (`code/49_fetch_city_covariates.py`); provincial covariates (earlier-stage preprocessing, not part of this release) | public release, bureau terms of service |
 | Ministry of Public Security annual bulletins, https://www.mps.gov.cn | national new energy vehicle totals | public release |
 | Third-party compiled package on the ministry's registration basis, downloaded on 2 September 2026 from a public source under the folder name `【2017-2023】新能源汽车保有量数据(各省市)`; no stable address is recorded for that download. The package matches the compilation sold by Xingyuan Data (https://www.stardata360.com/archives/2190 and https://www.stardata360.com/archives/4529) in the yearly table totals for 2017 to 2022, rows not allocated to a city included, and in the 2023 values for Shanghai and Zhejiang listed there; the vendor names no source | provincial and city vehicle stock (`code/32`, `code/37`, `code/40`) | third-party compilation; not redistributed here, the stock tables built from it are available on request subject to the terms of the compilation |
+
+## Table transcribed by hand
+
+- `data/raw/公安部口径-新能源汽车保有量-2017_2023/2023各省市新能源汽车保有量（截图识别）.csv`: 2023 city vehicle stock,
+  transcribed from three table images in the vehicle stock package (342 rows: 341 transcribed, and one lost at an
+  image seam that is inferred from its province's total). `code/37` reads it and `code/40` checks it against the
+  provincial totals. It is shared on request with the vehicle stock tables, subject to the terms of the compilation.
 
 ## Intermediate files the scripts write but this repository does not ship
 
