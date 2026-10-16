@@ -68,9 +68,11 @@ def main() -> None:
     print("=== 各省校验（只列差值≠0）===")
     print(off.to_string() if len(off) else "  全部 31 省城市之和 = 省级值")
 
-    # Infer row 293: exactly one province has a non-zero difference, and it lies within [2860, 3186], the values of
-    # rows 294 and 292 between which row 293 must fall
-    cand = off[(off["差值(省级−城市和)"] >= 2860) & (off["差值(省级−城市和)"] <= 3186)]
+    # Infer row 293: exactly one province has a non-zero difference, and it lies between the values of rows 294 and
+    # 292, between which row 293 must fall (serial numbers rank the cities by stock)
+    lo = int(df.loc[df["序号"] == 294, "保有量"].iloc[0])
+    hi = int(df.loc[df["序号"] == 292, "保有量"].iloc[0])
+    cand = off[(off["差值(省级−城市和)"] >= lo) & (off["差值(省级−城市和)"] <= hi)]
     if len(cand) == 1 and len(off) == 1:
         p, v = cand.index[0], int(cand["差值(省级−城市和)"].iloc[0])
         known = set(df.loc[df["省份"] == p, "城市"])
@@ -81,7 +83,7 @@ def main() -> None:
         df = df.sort_values("序号").reset_index(drop=True)
         logger.info("推断第 293 行：%s %s %s（省级差值唯一命中区间）", p, missing_name, v)
         print(f"\n推断第 293 行 = {p} {missing_name} {v}"
-              f"（该省差值唯一落在 2860–3186 区间；已知该省城市 {len(known)} 个）")
+              f"（该省差值唯一落在 {lo}–{hi} 区间；已知该省城市 {len(known)} 个）")
     elif len(off):
         print("\n⚠ 差值省份不止一个或不在缺行区间，存在识别错误，需回看截图")
 

@@ -126,9 +126,9 @@ columns and its checksum differs from `data/DATA.md`. Some sources, such as the 
 are live, so a rebuild will not in general reproduce the published checksums. Four inputs come from earlier-stage
 preprocessing that is not included here, and 32, 37 and 40 read the vehicle-stock package placed under
 `data/raw/公安部口径-新能源汽车保有量-2017_2023/` (the docstring of script 32 lists the package files the scripts
-use). The 2023 city values were transcribed by hand from three table images in the package into
-`2023各省市新能源汽车保有量（截图识别）.csv` in the same folder, which script 37 reads and script 40 checks against the
-provincial totals. The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
+use). The 2023 city values were transcribed from three table images in the package and checked by hand; the
+transcription, `2023各省市新能源汽车保有量（截图识别）.csv` in the same folder, is read by script 37 and checked against the
+provincial totals by script 40. The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
 Security basis, downloaded on 2 September 2026 from a public source under the folder name
 `【2017-2023】新能源汽车保有量数据(各省市)`; no stable address is recorded for that download, and script 32 checks the
 package against the national totals the ministry publishes. It matches the compilation sold by Xingyuan Data
@@ -143,7 +143,8 @@ system `curl`, and 49 drives a locally installed Chrome, Chromium or Edge throug
 This repository contains no data. The cleaned tables are built from public sources (national monitoring releases,
 GHSL R2023A under CC BY 4.0, NASA POWER, the National Bureau of Statistics, and a third-party compilation of vehicle
 registration counts on the Ministry of Public Security basis) and are available from the corresponding author on
-reasonable request; the two vehicle stock tables are shared subject to the terms of the compilation they derive from.
+reasonable request; the two vehicle stock tables and the 2023 city transcription are shared subject to the terms of
+the compilation they derive from.
 The hourly files are a reformatted subset of the public hourly archive and are not redistributed. `data/DATA.md` gives
 the source, licence and SHA-256 of every table.
 
