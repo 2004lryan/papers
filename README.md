@@ -120,7 +120,8 @@ completeness, and script 58 stops when the station-years it rebuilds no longer r
 also reads the workbook of 48, and 58 reads those of 48, 55 and 57, so 57 runs before 58.
 
 **Rebuilding the cleaned tables.** The acquisition scripts rebuild the tables from the public sources in this order:
-42, 43, 44, 45, 29, 49, 32, 40, 37, 46 and 50. Script 44 is the road pilot, run on the first 12 stations
+42, 43, 44, 45, 29, 49, 32, 40, 37, 46 and 50; script 40 checks the 2023 city transcription that 37 reads and writes
+no table. Script 44 is the road pilot, run on the first 12 stations
 (`--limit 12`); it supplies only the column `加权路网密度_500m` of the station panel, and without it the panel has 57
 columns and its checksum differs from `data/DATA.md`. Some sources, such as the station register and OpenStreetMap,
 are live, so a rebuild will not in general reproduce the published checksums. Four inputs come from earlier-stage
