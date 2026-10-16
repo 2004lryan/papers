@@ -7,8 +7,7 @@
   4 设计规则    目标 R² → 所需重复次数
 
 技术路线：Python 现场读工作簿 → 自包含 HTML（内联 SVG）→ Chrome headless 出真矢量
-PDF。数字全部现场读，读不到直接抛错——绝不回退硬编码（回退等于把假零变成假证据，
-见 0NFIGURE_AUDIT 的 G1 条款）。
+PDF。数字全部现场读，读不到直接抛错——绝不回退硬编码（回退等于把假零变成假证据）。
 
 数字的取法与来源（每一个都能追到工作簿的具体单元格）
   93sscceiling 表c   var_apple / var_face / ICC / ICC_CI95 / n_fruit；分产地 ICC 取极值

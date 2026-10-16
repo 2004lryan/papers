@@ -22,8 +22,6 @@
     - 跨终点一致性: 同一算子在全部 4 个（036）/3 个（037）终点上是否**同时**改善
     - 算子稳定性 : 不同桥接抽样下算子的相关（bootstrap 稳定性）
 
-方法论证: 见 docs/0NMETHOD_LEDGER.md §M3 / §M5 / §M6。
-
 运行方式:
     cd <project root>
     python code/92xferpilot_v18.py --device cpu

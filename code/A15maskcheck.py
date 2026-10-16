@@ -2,7 +2,7 @@
 
 属 v18 线；文件名按第三章不带版本后缀，版本信息见文末修订记录。
 
-起因（2026-09-01 第十二轮 `/integrity-forensics` eval-design-forensics F001，`HP-EVAL-LEAKAGE`，major；
+起因（2026-09-01 第十二轮外审取证的评估设计审计 F001，`HP-EVAL-LEAKAGE`，major；
 2026-09-02 独立复核实测）：A6formal_v18.py task_band 的饱和掩膜（保留欠/过量程合计率 ≤1% 的波长）
 在分组留出之前用全量 X 计算，属 Kaufman & Narayanan L1「无洁净分离」型。与猕猴桃缺失通道掩膜
 （A11derived 表d 证明是空操作）不同，该掩膜**不是**空操作：346 个波长中 76 个的饱和率落在阈值 ±0.5 个

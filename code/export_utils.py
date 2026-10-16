@@ -84,7 +84,7 @@ FORMAL_STAGES: frozenset[str] = frozenset(
 
 
 # ─── 路径管理 ────────────────────────────────────────────────────────────────────
-# 本仓库布局：code/ outputs/ figures/ docs/ paper/。原始数据不随仓库发布，
+# 本仓库布局：code/ outputs/ figures/ docs/。原始数据不随仓库发布，
 # 其位置由环境变量 HSI_DATA_ROOT 指定，见 README 的「数据可用性」一节。
 # logs/ 与 checkpoints/ 是运行时产物，运行时自动创建，不随仓库发布。
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))

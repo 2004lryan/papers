@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A16retrainterm — 把式 (degrade) 的「重训不变性」由声明改为实测。
 
-起因（第十三轮 integrity-forensics, proof-derivation-forensics F002,
+起因（第十三轮外审取证的推导审计 F002,
 HP-ASSUMPTION-SMUGGLE, major, false_positive_risk=low）：
 
     式 (degrade) R²_pred(m) = R²_clean · σ_y² / (σ_y² + σ_f²/m) 把 R²_clean 原样带过，
