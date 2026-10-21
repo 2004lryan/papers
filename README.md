@@ -159,4 +159,4 @@ Code: MIT (see `LICENSE`). Each data source is used under its own terms (see `da
 
 ## Contact
 
-Yanping Song, syp@xjau.edu.cn, Xinjiang Agricultural University.
+Yanping Song, songyp@xjau.edu.cn, Xinjiang Agricultural University.
