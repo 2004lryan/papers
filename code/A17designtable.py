@@ -17,17 +17,17 @@ A11derived_v18 表a 存了两个方差分量之比。
 [免检] 不产生新结论：设计表与单面 SD 都是已存储分量的闭式函数。
 
 输入:
-    04outputs/93sscceiling_v18.xlsx  表c 行「全体（主口径）」；表e 行「全体」、m_faces_as_truth=1
+    outputs/93sscceiling_v18.xlsx  表c 行「全体（主口径）」；表e 行「全体」、m_faces_as_truth=1
     03data/processed/v18_apple_faces.parquet  （核对用；没有这份文件时表d 只写一行说明）
 
 输出:
-    04outputs/A17designtable.xlsx
+    outputs/A17designtable.xlsx
       表a  方差分量与比值      表b  设计表          表c  单面取值 SD 的三种口径
       表d  与 parquet 的核对   表e  读法与限度
     正文所印值有任何一项对不上时以返回码 1 退出。
 
 运行:
-    python3 02code/A17designtable.py
+    python code/A17designtable.py
 """
 from __future__ import annotations
 

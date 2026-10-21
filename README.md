@@ -43,8 +43,8 @@ diagnostics on **your own** data:
 | **Kiwifruit NIR dry matter / SSC** (5,418 fruit and 11,982 spectra; 4,318 fruit scanned on 2–5 devices) | Instrument-side error budget, semi-synthetic degradation test | Public dataset (figshare, doi:10.6084/m9.figshare.21747983.v1) — obtain it from its original source and place it under `$HSI_DATA_ROOT/012_kiwifruit_nir_drymatter/`. |
 | **DeepHS-Fruit time-series hyperspectral** (2023 five-species release) | Validation-protocol audit: the withdrawn acquisition-day reading and its controls (Supplementary S4) | Public dataset — obtain it from <https://github.com/cogsys-tuebingen/deephs_fruit> and place it under `$HSI_DATA_ROOT/003_deephs_fruit_hyperspectral/DeepHS-Fruit-2023-Datasets/`. |
 
-What **is** released here: all analysis code (apart from the pieces listed under
-*Layout*), every intermediate result workbook (`outputs/*.xlsx`), the raw per-run records
+What **is** released here: all analysis code except the one script named under *Layout*,
+every intermediate result workbook (`outputs/*.xlsx`), the raw per-run records
 (`outputs/*_raw.json`: the Formal apple main table and leakage controls, the Formal
 supplementary runs, the terminal-date decomposition, the semi-synthetic experiment and the
 fixed-predictor comparison behind the retraining term),
@@ -75,7 +75,7 @@ git clone https://github.com/2004lryan/papers.git
 cd papers/020nir-reference-error-budget
 pip install -r requirements.txt
 export HSI_DATA_ROOT=/path/to/your/data   # 012_kiwifruit_nir_drymatter/ (+ 003_deephs_fruit_hyperspectral/ for the time-series controls)
-python code/A3prep.py                     # kiwifruit csv -> 03data/processed/v18_kiwi_instr.parquet
+python code/A3prep.py                     # kiwifruit csv -> 03data/processed/v18_kiwi_instr.parquet (apple half skipped without the apple data)
 python code/97instrbudget_v18.py          # instrument-side error budget
 python code/A9semisynth_v18.py            # semi-synthetic degradation (pre-registered V9b)
 python code/A10margin_v18.py              # margin rule inversion + lookup
@@ -91,7 +91,8 @@ day-level runs and the controls with non-derived targets (Supplementary S4) sit 
 
 Scripts that need the apple data (`93sscceiling`, `94localsense`, `95splitleak`,
 `96satdiag`, `A1consolidate`, `A2forensicfix`, `A4formal`, `A6formal`, `A8meta`,
-`A11derived`, `A15maskcheck`, and table d of `A17designtable`) will not run, or not in full, without it; their **outputs are
+`A11derived`, `A13checkpoint`, `A15maskcheck`, the apple half of `A3prep`, and table d of
+`A17designtable`) will not run, or not in full, without it; their **outputs are
 included** in `outputs/` so the downstream analyses and every number in the paper, except
 those of the cross-architecture replay, remain checkable.
 
@@ -110,7 +111,7 @@ share a random stream).
 ## Layout
 
 ```
-code/       26 scripts + export_utils.py
+code/       27 scripts + export_utils.py
 outputs/    23 result workbooks (.xlsx) + 5 files of raw per-run records (.json)
 figures/    the 7 figures of the manuscript (vector PDF) and the graphical abstract's HTML source
 docs/       pre-registered statistical protocol, claim–evidence map, dataset datasheets
@@ -135,15 +136,21 @@ during revision:
 other public NIR datasets (corn on three instruments; the 2002 pharmaceutical-tablet
 shootout); no number from them enters the paper and their outputs are not included.
 
-One piece that the apple data card refers to is not in `code/`: the apple half of the
-preprocessing step, `A3prep_server_v18.py::prep_apple` (it only runs against the unpublished
-raw apple data; the kiwifruit half is `code/A3prep.py`).
+`code/A3prep.py` is the whole preprocessing step: `prep_apple` writes the apple parquet the
+apple data card describes and runs only when the unpublished raw apple tables are present;
+`prep_kiwi` writes the kiwifruit parquet from the public data.
 
 `outputs/A13checkpoint_f1_v18.xlsx` and `outputs/A14reprocheck_f1_v18.xlsx` belong to the
-reproducibility check of Supplementary S2.6. The scripts that wrote them are not in `code/`
-either: the first refits the final calibration models on the full data and writes model
-checkpoints, which are not shipped, and the second reads the intermediate workbooks of the
-complete rerun on a second architecture, which were not retained.
+reproducibility check of Supplementary S2.6. The first, which keeps the file name it was
+written under, comes from `code/A13checkpoint.py`: it refits every model configuration behind
+a reported number on the full data, writes the model checkpoints (not shipped) with their model
+cards, and lists the selected component counts. The section, figure and table numbers inside
+its strings (the `支撑论文位置` column) and in the `论文位置` column of the second workbook are
+those of the manuscript when the two were written; `docs/claim_evidence_map.md` gives the
+current ones. The script that wrote the second workbook is the one analysis script not in
+`code/`: it read the intermediate workbooks of the complete rerun on a second architecture,
+which were not retained, so it cannot be rerun; the workbook itself is the record of that
+comparison.
 
 Run logs and model checkpoints are runtime products: the scripts create `logs/` and
 `checkpoints/` on first run, and neither is shipped here.

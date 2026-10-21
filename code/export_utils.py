@@ -608,7 +608,84 @@ def save_best_checkpoint(
     }
 
 
-# ─── 结果与指标 ───────────────────────────────────────────────────────────────────
+def save_sklearn_checkpoint(
+    model: Any,
+    run_name: str,
+    model_card_fields: dict[str, Any],
+    *,
+    tag: str = "best",
+    extra_state: dict[str, Any] | None = None,
+) -> dict[str, str]:
+    """非 torch 模型（sklearn 估计器、闭式模型的参数字典等）的 checkpoint 落盘入口。
+
+    与 `save_best_checkpoint` 同权：单次调用完成 joblib.dump → SHA-256 → write_model_card，
+    落到 `checkpoints/<run_name>/<tag>.joblib`。本文的主力模型是 sklearn PLS，
+    `save_best_checkpoint` 只收 torch.nn.Module，它们经由这里落盘。
+
+    落盘格式用 `joblib` 而非 `pickle`：sklearn 官方推荐，对模型内部的大 numpy 数组
+    做专门优化。
+
+    模型卡字段口径（`_MODELCARD_REQUIRED` 全部必填，与 torch 通道一致）：
+        - `arch`   : 估计器类名 + 关键结构（如 "PLSRegression(n_components=12)"）
+        - `params` : 有意义的规模量（如 "coef_ shape=(215,3)"）
+        - `flops`  : sklearn 估计器通常无意义，填 "N/A"
+        - `stage='formal'` 时同样强制 `training_hardware` 以 'cuda' 开头且
+          `deterministic_guarantee='full'`；纯 CPU 的 sklearn 模型用别的 stage 标签。
+
+    参数：
+        model: 任意可被 joblib 序列化的对象。
+        run_name: 与日志前缀一致的字符串。
+        model_card_fields: 模型卡字段；'ckpt_sha' 会被本函数覆盖。
+        tag: "best" 或 "last"。
+        extra_state: 可选附加状态（如成分数、训练集形状），与模型一起打包落盘。
+
+    返回：{ckpt_path, sha256, run_dir, model_card_path}
+    """
+    import joblib
+
+    if tag not in ("best", "last"):
+        raise ValueError(f"tag 必须是 'best' 或 'last'，收到: {tag!r}")
+    run_dir = os.path.join(CHECKPOINTS_DIR, sanitize_filename(run_name))
+    os.makedirs(run_dir, exist_ok=True)
+    ckpt_path = os.path.join(run_dir, f"{tag}.joblib")
+    payload: dict[str, Any] = {
+        "model": model,
+        "run_name": run_name,
+        "tag": tag,
+        "estimator_class": type(model).__name__,
+        "saved_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+    if extra_state is not None:
+        payload["extra_state"] = extra_state
+    joblib.dump(payload, ckpt_path)
+    sha256 = compute_sha256(ckpt_path)
+    fields = {**model_card_fields, "ckpt_sha": sha256}
+    model_card_path = write_model_card(run_name, fields)
+    return {
+        "ckpt_path": ckpt_path,
+        "sha256": sha256,
+        "run_dir": run_dir,
+        "model_card_path": model_card_path,
+    }
+
+
+def save_checkpoint(
+    model: Any,
+    run_name: str,
+    model_card_fields: dict[str, Any],
+    *,
+    tag: str = "best",
+    **kwargs: Any,
+) -> dict[str, str]:
+    """checkpoint 落盘的统一入口：`torch.nn.Module` 走 `save_best_checkpoint`，其余一切走
+    `save_sklearn_checkpoint`。两条通道各自的校验（模型卡必填字段、stage='formal' 时的
+    cuda + full 校验）都不因走本入口而放松。"""
+    if isinstance(model, torch.nn.Module):
+        return save_best_checkpoint(model, run_name, model_card_fields, tag=tag, **kwargs)
+    return save_sklearn_checkpoint(model, run_name, model_card_fields, tag=tag, **kwargs)
+
+
+# ─── 结果与指标───────────────────────────────────────────────────────────────────
 def save_predictions(
     predictions_df: pd.DataFrame, file_stem: str, suffix: str = "predictions"
 ) -> str:

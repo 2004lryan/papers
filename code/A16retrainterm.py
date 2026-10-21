@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A16retrainterm — 把式 (degrade) 的「重训不变性」由声明改为实测。
 
-起因（第十三轮外审取证的推导审计 F002,
+起因（第十三轮外审的推导审计 F002,
 HP-ASSUMPTION-SMUGGLE, major, false_positive_risk=low）：
 
     式 (degrade) R²_pred(m) = R²_clean · σ_y² / (σ_y² + σ_f²/m) 把 R²_clean 原样带过，
@@ -33,15 +33,15 @@ HP-ASSUMPTION-SMUGGLE, major, false_positive_risk=low）：
 （build_tables），是 raw json 的确定性函数。
 
 运行:
-    python3 02code/A16retrainterm.py
+    python code/A16retrainterm.py
 
 输出:
-    04outputs/A16retrainterm.xlsx
+    outputs/A16retrainterm.xlsx
       表a  逐 (target, m) 的 retrained / fixed / 预言 三条曲线与 Δ
       表b  Δ 的 cluster bootstrap 95% CI（按 (m, seed) 单元重抽，与 A9 同法）
       表c  本表读法与限度
-      表d  重训臂逐档相对偏差与 A9 已发布值之差（04outputs/ 下有 A9semisynth_v18_raw.json 时）
-    04outputs/A16retrainterm_raw.json  — 逐重复原始值
+      表d  重训臂逐档相对偏差与 A9 已发布值之差（outputs/ 下有 A9semisynth_v18_raw.json 时）
+    outputs/A16retrainterm_raw.json  — 逐重复原始值
 """
 from __future__ import annotations
 
