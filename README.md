@@ -39,12 +39,12 @@ diagnostics on **your own** data:
 
 | Dataset | Role in the paper | Status |
 |---|---|---|
-| **Apple, 633 fruit × 5 destructive faces** (Xinjiang Agricultural University, 2025, three origins) | Reference-side variance components, attainable ceiling, design rule, attenuation diagnostic | **Internal, not previously published.** Not redistributed here: the holding institution's data policy does not permit public release. They may be requested from the corresponding author by email, and are shared at the institution's discretion. Every quantity derived from them is in this folder, apart from the one workbook named below. |
+| **Apple, 633 fruit × 5 destructive faces** (Xinjiang Agricultural University, 2025, three origins) | Reference-side variance components, attainable ceiling, design rule, attenuation diagnostic | **Internal, not previously published.** Not redistributed here: the holding institution's data policy does not permit public release. They may be requested from the corresponding author by email, and are shared at the institution's discretion. Every quantity derived from them is in this folder. |
 | **Kiwifruit NIR dry matter / SSC** (5,418 fruit and 11,982 spectra; 4,318 fruit scanned on 2–5 devices) | Instrument-side error budget, semi-synthetic degradation test | Public dataset (figshare, doi:10.6084/m9.figshare.21747983.v1) — obtain it from its original source and place it under `$HSI_DATA_ROOT/012_kiwifruit_nir_drymatter/`. |
 | **DeepHS-Fruit time-series hyperspectral** (2023 five-species release) | Validation-protocol audit: the withdrawn acquisition-day reading and its controls (Supplementary S4) | Public dataset — obtain it from <https://github.com/cogsys-tuebingen/deephs_fruit> and place it under `$HSI_DATA_ROOT/003_deephs_fruit_hyperspectral/DeepHS-Fruit-2023-Datasets/`. |
 
-What **is** released here: all analysis code (apart from the piece listed under
-*Layout*), the intermediate result workbooks (`outputs/*.xlsx`), the raw per-run records
+What **is** released here: all analysis code (apart from the pieces listed under
+*Layout*), every intermediate result workbook (`outputs/*.xlsx`), the raw per-run records
 (`outputs/*_raw.json`: the Formal apple main table and leakage controls, the Formal
 supplementary runs, the terminal-date decomposition, the semi-synthetic experiment and the
 fixed-predictor comparison behind the retraining term),
@@ -53,19 +53,15 @@ pre-registered statistical protocol. `docs/claim_evidence_map.md` binds each cla
 script and workbook table it comes from. The design table of Section 3.5 and the single-face
 SD of Section 3.1, closed-form functions of stored variance components, are exported to
 `outputs/A17designtable.xlsx`. The interval of the five-face ceiling in Section 3.1 is the
-closed-form transform of the ICC interval, which the `93sscceiling` workbook stores rounded
+closed-form transform of the ICC interval, which `outputs/93sscceiling_v18.xlsx` stores rounded
 to three decimals; its endpoints, computed from those rounded bounds, are recorded in table a of
 `outputs/A14reprocheck_f1_v18.xlsx`, and unrounded bounds could move them by one unit in the third
 decimal. Dataset metadata are traceable to the data cards in `docs/` instead.
 
-**Not included in this version: `outputs/93sscceiling_v18.xlsx`.** Its table a, the
-data-quality screen, lists individual apple face readings, which the data policy above keeps
-private. Until a copy without those readings is added, the statistics stored only in that
-workbook (variance components and ICC with their intervals, the ceiling by origin, the
-within-fruit spread, the face-position test and the cleaning sensitivity) cannot be checked
-here, and `A17designtable`, `B0figures_v18` and `B1graphabs`, which read its tables c, d, e
-and h, stop at that step. The two variance components are restated in table a of
-`outputs/A17designtable.xlsx`.
+Table a of `outputs/93sscceiling_v18.xlsx`, the data-quality screen, gives the number of
+flagged face readings and of fruit in each verdict category; the individual readings behind it
+are apple data and stay with the authors. The workbook's other tables are as the analysis wrote
+them.
 
 Process-level intermediates (e.g. the $B=2000$ bootstrap resamples) are not shipped; they
 are replayable from the scripts and the fixed seeds.
@@ -96,9 +92,8 @@ day-level runs and the controls with non-derived targets (Supplementary S4) sit 
 Scripts that need the apple data (`93sscceiling`, `94localsense`, `95splitleak`,
 `96satdiag`, `A1consolidate`, `A2forensicfix`, `A4formal`, `A6formal`, `A8meta`,
 `A11derived`, `A15maskcheck`, and table d of `A17designtable`) will not run, or not in full, without it; their **outputs are
-included** in `outputs/`, apart from the `93sscceiling` workbook named above, so the downstream
-analyses and the other numbers in the paper, except those of the cross-architecture replay,
-remain checkable.
+included** in `outputs/` so the downstream analyses and every number in the paper, except
+those of the cross-architecture replay, remain checkable.
 
 **Reproducibility.** All models are PLS and closed-form moment estimators — no tensor
 operations, CPU only (`torch` is in `requirements.txt` only because `code/export_utils.py`
@@ -116,8 +111,8 @@ share a random stream).
 
 ```
 code/       26 scripts + export_utils.py
-outputs/    22 result workbooks (.xlsx) + 5 files of raw per-run records (.json)
-figures/    the 7 figures of the manuscript, vector PDF
+outputs/    23 result workbooks (.xlsx) + 5 files of raw per-run records (.json)
+figures/    the 7 figures of the manuscript (vector PDF) and the graphical abstract's HTML source
 docs/       pre-registered statistical protocol, claim–evidence map, dataset datasheets
 CITATION.cff  citation metadata
 ```
@@ -143,6 +138,12 @@ shootout); no number from them enters the paper and their outputs are not includ
 One piece that the apple data card refers to is not in `code/`: the apple half of the
 preprocessing step, `A3prep_server_v18.py::prep_apple` (it only runs against the unpublished
 raw apple data; the kiwifruit half is `code/A3prep.py`).
+
+`outputs/A13checkpoint_f1_v18.xlsx` and `outputs/A14reprocheck_f1_v18.xlsx` belong to the
+reproducibility check of Supplementary S2.6. The scripts that wrote them are not in `code/`
+either: the first refits the final calibration models on the full data and writes model
+checkpoints, which are not shipped, and the second reads the intermediate workbooks of the
+complete rerun on a second architecture, which were not retained.
 
 Run logs and model checkpoints are runtime products: the scripts create `logs/` and
 `checkpoints/` on first run, and neither is shipped here.

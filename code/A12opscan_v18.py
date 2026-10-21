@@ -103,7 +103,7 @@ def grouped_folds(groups: np.ndarray, seed: int, k: int = N_FOLD) -> list[np.nda
 
 def run_config(X: np.ndarray, y: np.ndarray, groups: np.ndarray,
                n_comp: int | None, seed: int) -> dict:
-    """一个 (配置, 种子) 的分组 5 折 CV；SST 一律以**训练折均值**为基准（M9 口径）。"""
+    """一个 (配置, 种子) 的分组 5 折 CV；SST 一律以**训练折均值**为基准。"""
     pred = np.full(len(y), np.nan)
     sst = 0.0
     for te in grouped_folds(groups, seed):

@@ -25,8 +25,8 @@ A4formal 覆盖了苹果三目标主表、泄漏对照、DeepHS 真实标签 V8 
   · 93sscceiling 的方差分量 / ICC / 可达上界、95 表e 的纯标签基线：闭式矩估计 → 与种子无关。
   · 95 表a 的光谱质量诊断（Pearson r、饱和率）、96satdiag 全表：无划分，与种子无关。
 
-[免检] 本脚本不引入任何新方法，只是把已登记方法（M4/M9/M10）的运行种子由 pilot 换成
-Formal 5 种子并按 M10 的 cluster bootstrap 聚合；覆盖率核查本身登记为 M14。
+[免检] 本脚本不引入任何新方法，只是把既有方法的运行种子由 pilot 换成
+Formal 5 种子并按以种子为簇的两级 cluster bootstrap 聚合；上面逐个量的覆盖率核查就是判定依据。
 
 运行方式:
     python3 code/A6formal_v18.py
@@ -125,7 +125,7 @@ def cv_a4(X, y, groups, seed, nrep=A4_NREP, max_comp=A4_MAXC):
 
 
 def boot_mean(by, b=N_BOOT, seed=0):
-    """簇 = 种子的两级 cluster bootstrap（M10）。"""
+    """簇 = 种子的两级 cluster bootstrap。"""
     ks = [k for k in by if len(by[k])]
     rng = np.random.default_rng(seed)
     vals = []

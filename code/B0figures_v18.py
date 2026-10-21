@@ -1,9 +1,8 @@
-"""C4′ 论文正图（投稿版，中英双语）。
+"""C4′ 论文正图。
 
 设计口径：
   · 禁止 matplotlib 默认样式；统一自定义 rcParams、无边框、浅网格、色盲友好配色。
   · 每张图的每个数字都必须能追到 outputs/*.xlsx，不得手填。
-  · 中英双语版本数据/配色/字号/版式完全一致，只切文本。
 
 图清单
   图a  参考值侧：果内 SSC 变异的规模、分产地差异、可达 R² 上界曲线
@@ -83,7 +82,7 @@ RANGE_PCTL = {p: _pick(_AMP, "指标", f"果内极差 P{p}") for p in (10, 25, 5
 REFRACT = _pick(_AMP, "指标", "折光仪标称精度")
 SD_WITHIN_MED = _pick(_AMP, "指标", "果内 5 面 SD（中位数）")
 
-# --- 图 b 的六个点预测：93sscceiling 表a + A5aggregate 表b ---
+# --- 图 b 的六个点预测：93sscceiling 表h + A5aggregate 表b ---
 _PP = _sheet("93sscceiling", "表h：光谱侧结构核验")
 _ATT = _sheet("A5aggregate", "表b：衰减比（均值之比）")
 
@@ -395,7 +394,7 @@ def fig_d(lang: str) -> Figure:
     """正文图 d：**仅**苹果个体级泄漏（已确证的一条）。
 
     2026-07-26 起，时序「目标由分组变量派生」那一面板移入补充材料（图 S1），
-    正文只保留被控制实验确证的个体级泄漏——见 Elsevier_*.tex §3.5 与 Supplementary_*.tex。
+    正文只保留被控制实验确证的个体级泄漏——见正文 §3.4 与补充材料 S4。
     """
     t, L = TXT[lang], LBL[lang]
     fig = Figure(figsize=(3.5, 2.6))
