@@ -81,8 +81,6 @@ DATA = os.path.join(HERE, "..", "data")
 OUTD = os.path.join(HERE, "..", "outputs")
 if not os.path.isdir(DATA):                       # 本机调试时的回退路径
     DATA = os.path.join(HERE, "..", "03data", "processed")
-    _OUTA = os.path.join(HERE, "..", "outputs")
-    OUTD = _OUTA if os.path.isdir(_OUTA) else os.path.join(HERE, "..", "04outputs")
 
 APPLE = os.path.join(DATA, "v18_apple_faces.parquet")
 TRAJ = os.path.join(DATA, "v18_deephs_traj.parquet")

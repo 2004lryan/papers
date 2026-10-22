@@ -29,8 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from export_utils import save_figure_bilingual, setup_chinese_font  # noqa: E402
 
 _H = os.path.dirname(os.path.abspath(__file__))
-_OUTA = os.path.join(_H, "..", "outputs")
-OUT = _OUTA if os.path.isdir(_OUTA) else os.path.join(_H, "..", "04outputs")
+OUT = os.path.join(_H, "..", "outputs")
 
 # ── 色盲友好调色板（Okabe–Ito）──────────────────────────────────────────────
 C_BLUE, C_ORANGE, C_GREEN = "#0072B2", "#E69F00", "#009E73"
@@ -52,7 +51,7 @@ mpl.rcParams.update({
 })
 
 # ── 全部数值现场读自工作簿（衰减比曾只存在于绘图常量里，此处根治）──────────────
-# 规程④：任何写进论文的数字必须由分析脚本计算并导出到工作簿；绘图脚本里的常量不算证据。
+# 任何写进论文的数字必须由分析脚本计算并导出到工作簿；绘图脚本里的常量不算证据。
 # 本文件因此不再持有任何实测常量——下面每个值都在导入时从 outputs/*.xlsx 读出，
 # 读不到就直接抛错，绝不回退到硬编码（回退等于把假零变成假证据）。
 def _sheet(book: str, name: str) -> pd.DataFrame:
@@ -291,7 +290,7 @@ def fig_a(lang: str) -> Figure:
     # 工作簿里的 ICC CI95。此前写作 VAR_APPLE*(ICC_LO/ICC) —— 那是按比例缩放 σ²a，
     # 而 ICC=σ²a/(σ²a+σ²f) 不是 σ²a 的线性函数，缩放后 m=1 处只得到 [0.4546, 0.4961]，
     # **宽度只有真实 CI（[0.436,0.515]）的 53%，把不确定性画窄了**。
-    # （一致性审计发现，2026-07-26）
+    # （一致性核查发现，2026-07-26）
     lo, hi = _var_apple_from_icc(ICC_LO), _var_apple_from_icc(ICC_HI)
     ax3.fill_between(m, lo / (lo + VAR_FACE / m), hi / (hi + VAR_FACE / m),
                      color=C_BLUE, alpha=0.15, lw=0, zorder=1)

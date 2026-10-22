@@ -80,9 +80,7 @@ HERE = _os.path.dirname(_os.path.abspath(__file__))
 DATA = _os.path.join(HERE, "..", "03data", "processed")
 if not _os.path.isdir(DATA):
     DATA = _os.path.join(HERE, "..", "data")
-OUT = _os.path.join(HERE, "..", "04outputs")
-if not _os.path.isdir(OUT):
-    OUT = _os.path.join(HERE, "..", "outputs")
+OUT = _os.path.join(HERE, "..", "outputs")
 
 
 def d1(spec: FloatArr) -> FloatArr:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A17designtable — 设计表（3／5／10／21）与单面取值 SD（2.209）落盘。
+"""A17designtable — 设计表（3／5／10／21）、单面取值 SD（2.209）与 5 面均值上界区间（0.794–0.842）落盘。
 
 起因：稿件 §2.5 写明，正文报告、由其他已存储分量派生的量也各自落盘，「可追溯」指已存储，
 不只是可重算。§3.5 的设计表（R²max = 0.7／0.8／0.9／0.95 → m ≥ 3／5／10／21）与 §3.1 的
@@ -8,22 +8,24 @@
 取值 SD 没有作为数值落盘：A14 表a 那一行是配上光谱的 3,149 个面的样本 SD 2.207，记于稿件改用
 两分量口径之前；该表表b 的说明文字写出 √(σ²a+σ²f)=2.2087，称之为「3165 单元格口径」，而表a
 备注里同名的 2.2081 是 3,165 个面值的样本 SD，两处所指不同（本表表c 把三种口径分开列出）。
-A11derived_v18 表a 存了两个方差分量之比。
+A11derived_v18 表a 存了两个方差分量之比。正文 §3.1 与摘要的 5 面均值上界区间 [0.794, 0.842] 由 93 表c
+的 ICC 区间闭式换算，此前只作为重放核对行出现在 A14 表a。
 
-本脚本只读已落盘的分量，按正文的式子算出这两组量并写入自己的工作簿：不重算方差分量，
+本脚本只读已落盘的分量，按正文的式子算出这三组量并写入自己的工作簿：不重算方差分量，
 不拟合任何模型。方差分量由 93sscceiling_v18.py 从苹果糖度原始表（633 果 × 5 面）算出；
 另用 03data/processed/v18_apple_faces.parquet（配上光谱的 3,149 个面）核对它能确定的部分。
 
-[免检] 不产生新结论：设计表与单面 SD 都是已存储分量的闭式函数。
+[免检] 不产生新结论：设计表、单面 SD 与上界区间都是已存储分量的闭式函数。
 
 输入:
-    outputs/93sscceiling_v18.xlsx  表c 行「全体（主口径）」；表e 行「全体」、m_faces_as_truth=1
+    outputs/93sscceiling_v18.xlsx  表c 行「全体（主口径）」（方差分量、ICC 与其区间）；
+                                   表e 行「全体」、m_faces_as_truth=1
     03data/processed/v18_apple_faces.parquet  （核对用；没有这份文件时表d 只写一行说明）
 
 输出:
     outputs/A17designtable.xlsx
       表a  方差分量与比值      表b  设计表          表c  单面取值 SD 的三种口径
-      表d  与 parquet 的核对   表e  读法与限度
+      表d  与 parquet 的核对   表e  读法与限度          表f  5 面均值上界区间
     正文所印值有任何一项对不上时以返回码 1 退出。
 
 运行:
@@ -45,9 +47,7 @@ from export_utils import write_script_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "04outputs")
-if not os.path.isdir(OUT):
-    OUT = os.path.join(ROOT, "outputs")
+OUT = os.path.join(ROOT, "outputs")
 DATA = os.path.join(ROOT, "03data", "processed")
 if not os.path.isdir(DATA):
     DATA = os.path.join(ROOT, "data")
@@ -60,6 +60,8 @@ K = 5                                                     # 每果 5 个面
 TARGETS = ((0.70, 3), (0.80, 5), (0.90, 10), (0.95, 21))  # (R²max, 正文所印 m)
 TEXT_RATIO = 1.0965                                       # 正文所印 σf²/σa²
 TEXT_SD = 2.209                                           # 正文所印单面取值 SD
+TEXT_ICC = (0.477, 0.436, 0.515)                          # 正文所印 ICC 与其 95% CI
+TEXT_CEIL5 = (0.820, 0.794, 0.842)                        # 正文所印 5 面均值上界与其 95% CI
 
 FloatArr = NDArray[np.float64]
 
@@ -73,6 +75,35 @@ def m_required(ratio: float, r2: float) -> tuple[float, int]:
 def ceiling(ratio: float, m: int) -> float:
     """真值取 m 个面均值时的可达上界 σa²/(σa²+σf²/m) = 1/(1+比值/m)。"""
     return 1.0 / (1.0 + ratio / m)
+
+
+def parse_ci(text: str) -> tuple[float, float]:
+    """93 表c 的 ICC_CI95 列存成字符串，形如「[0.436, 0.515]」。"""
+    lo, hi = (float(v) for v in text.strip().strip("[]").split(","))
+    return lo, hi
+
+
+def five_face(rho: float) -> float:
+    """5 面均值作真值时的可达上界，用 ICC 表示：5ρ/(4ρ+1)；ρ = 1/(1+比值) 时与 ceiling(比值, 5) 相同。"""
+    return K * rho / ((K - 1) * rho + 1)
+
+
+def table_f(vc: pd.Series, ratio: float) -> list[dict[str, Any]]:
+    icc = float(vc["ICC"])
+    lo, hi = parse_ci(str(vc["ICC_CI95"]))
+    point = ceiling(ratio, K)
+    src = f"93 {SHEET_VC} 行「全体（主口径）」"
+    vals = (
+        ("ICC（单面参考值的可达上界）", icc, TEXT_ICC[0], f"{src} ICC 列"),
+        ("ICC 95% CI 下端", lo, TEXT_ICC[1], f"{src} ICC_CI95 列（存为三位小数）"),
+        ("ICC 95% CI 上端", hi, TEXT_ICC[2], f"{src} ICC_CI95 列（存为三位小数）"),
+        ("5 面均值上界 1/(1+比值/5)", point, TEXT_CEIL5[0],
+         f"由表a 的比值算；与 5ρ/(4ρ+1)（ρ 取上面的 ICC）差 {abs(point - five_face(icc)):.1e}"),
+        ("5 面均值上界 CI 下端 5ρ/(4ρ+1)", five_face(lo), TEXT_CEIL5[1], "ρ 取上面的 ICC 区间下端"),
+        ("5 面均值上界 CI 上端 5ρ/(4ρ+1)", five_face(hi), TEXT_CEIL5[2], "ρ 取上面的 ICC 区间上端"),
+    )
+    return [{"量": name, "全精度值": v, "三位小数": round(v, 3), "正文所印值": text,
+             "是否一致": round(v, 3) == text, "算法与来源": note} for name, v, text, note in vals]
 
 
 def anova(mat: FloatArr) -> dict[str, float]:
@@ -237,8 +268,13 @@ def notes(ratio: float) -> list[dict[str, str]]:
                  "parquet 能核对的是：果数；两条必要条件（补上缺失的面只会让果内平方和与总平方和变大，93 的值都不低于"
                  "由已配面值算出的值）；以及五面齐全的 621 果按同式重算的方差分量、比值、设计表与 SD。最后一项是"
                  "子集对照，不要求与 633 果的值相同。方差分量本身以 93 表c 为准。"},
+        {"项": "5 面均值上界区间",
+         "说明": "表f 由 93 表c 的 ICC 与其 95% 区间闭式换算：5 面均值作真值时上界为 5ρ/(4ρ+1)，ρ 取 ICC；"
+                 "点值另由表a 的比值按 1/(1+比值/5) 算出，两式代数相同。93 只把 ICC 区间存成三位小数，"
+                 "区间端点按这两个三位小数算；用未舍入的 ICC 端点算，下端落在 [0.7941, 0.7948)、上端落在 "
+                 "[0.8412, 0.8418)，舍入到三位小数时可能差一个单位。"},
         {"项": "限度",
-         "说明": "苹果糖度原始表不在服务器上，本脚本没有从原始表重算 93 的方差分量；它只读 93 表c、表e "
+         "说明": "本脚本没有从苹果糖度原始表重算 93 的方差分量；它只读 93 表c、表e "
                  "的已存值，parquet 只用于核对上面写明的部分。"},
     ]
 
@@ -250,6 +286,7 @@ def main() -> int:
     var_truth_m1 = float(ce[(ce["分组"] == "全体") & (ce["m_faces_as_truth"] == 1)]["var_of_truth"].iloc[0])
 
     rows_a, rows_b, ratio = table_ab(vc)
+    rows_f = table_f(vc, ratio)
     if os.path.isfile(APPLE):
         rows_d, ssc = parquet_checks(vc, ratio)
         rows_c = table_c(vc, var_truth_m1, ssc)
@@ -264,10 +301,11 @@ def main() -> int:
         2: ("单面取值SD三种口径", pd.DataFrame(rows_c)),
         3: ("与parquet核对", pd.DataFrame(rows_d)),
         4: ("读法与限度", pd.DataFrame(notes(ratio))),
+        5: ("5面均值上界区间", pd.DataFrame(rows_f)),
     })
     print(f"写出 {path}")
     bad = 0
-    for tag, rows in (("表a", rows_a), ("表b", rows_b), ("表c", rows_c), ("表d", rows_d)):
+    for tag, rows in (("表a", rows_a), ("表b", rows_b), ("表c", rows_c), ("表d", rows_d), ("表f", rows_f)):
         for r in rows:
             flag = r["是否一致"]
             label = next(iter(r.values()))

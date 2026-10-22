@@ -44,7 +44,7 @@ diagnostics on **your own** data:
 | **DeepHS-Fruit time-series hyperspectral** (2023 five-species release) | Validation-protocol audit: the withdrawn acquisition-day reading and its controls (Supplementary S4) | Public dataset — obtain it from <https://github.com/cogsys-tuebingen/deephs_fruit> and place it under `$HSI_DATA_ROOT/003_deephs_fruit_hyperspectral/DeepHS-Fruit-2023-Datasets/`. |
 
 What **is** released here: all analysis code except the one script named under *Layout*,
-every intermediate result workbook (`outputs/*.xlsx`), the raw per-run records
+the result workbooks behind the paper's numbers (`outputs/*.xlsx`), the raw per-run records
 (`outputs/*_raw.json`: the Formal apple main table and leakage controls, the Formal
 supplementary runs, the terminal-date decomposition, the semi-synthetic experiment and the
 fixed-predictor comparison behind the retraining term),
@@ -54,14 +54,25 @@ script and workbook table it comes from. The design table of Section 3.5 and the
 SD of Section 3.1, closed-form functions of stored variance components, are exported to
 `outputs/A17designtable.xlsx`. The interval of the five-face ceiling in Section 3.1 is the
 closed-form transform of the ICC interval, which `outputs/93sscceiling_v18.xlsx` stores rounded
-to three decimals; its endpoints, computed from those rounded bounds, are recorded in table a of
-`outputs/A14reprocheck_f1_v18.xlsx`, and unrounded bounds could move them by one unit in the third
-decimal. Dataset metadata are traceable to the data cards in `docs/` instead.
+to three decimals; `code/A17designtable.py` computes its endpoints from those rounded bounds
+(table f of `outputs/A17designtable.xlsx`), and unrounded bounds could move them by one unit in
+the third decimal. Dataset metadata are traceable to the data cards in `docs/` instead.
 
 Table a of `outputs/93sscceiling_v18.xlsx`, the data-quality screen, gives the number of
 flagged face readings and of fruit in each verdict category; the individual readings behind it
 are apple data and stay with the authors. The workbook's other tables are as the analysis wrote
 them.
+
+Five further workbooks are release copies whose text, not numbers, differs from the files the
+analysis wrote; every cell not listed here is unchanged:
+
+| Workbook | Text changed for release |
+|---|---|
+| `A2forensicfix_v18.xlsx` | In two cells and in the names of tables a and b, internal finding labels are replaced by the protocol's check labels (V7, V8) or dropped. |
+| `A8meta_v18.xlsx` | The raw-data path reads `$HSI_DATA_ROOT/001_apple_hyperspectral_multiyear/`; the companion manuscript that used a subset of the same apple data is referred to by description, and its preprocessed file by name only; the apple data card is referred to at `docs/`; an internal tool name is replaced by “引用核验” (citation check); the acquisition is described, as on the data card, as one purchase from one wholesale market. |
+| `A12opscan_v18.xlsx` | In one cell, an internal name for the reviewing panel is replaced by “评审” (review). |
+| `A13checkpoint_f1_v18.xlsx` | The 58 checkpoint and model-card paths in table a read `checkpoints/`, the directory the script writes to here. |
+| `A14reprocheck_f1_v18.xlsx` | An internal round label and internal directory names are replaced by plain descriptions and this folder's `outputs/`; a pointer to an internal report is dropped. |
 
 Process-level intermediates (e.g. the $B=2000$ bootstrap resamples) are not shipped; they
 are replayable from the scripts and the fixed seeds.

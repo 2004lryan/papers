@@ -952,7 +952,7 @@ _GBID_Q_GRID_DEFAULT: tuple[tuple[float, float], ...] = (
     (2.0, 3.0),
     (3.0, 3.0),
 )
-"""短板敏感性分析默认 q 网格（第十五章 §15.5）。"""
+"""短板敏感性分析默认 q 网格。"""
 
 _GBID_EPS: float = 1e-10
 """GBID 数值稳定小量，防止除零和 log(0)。"""
@@ -988,7 +988,7 @@ def compute_utility(
     s: float = 1.0,
     clip: bool = True,
 ) -> dict[str, FloatArray]:
-    """单指标效用化（第十五章 §3.1—§3.3）。
+    """单指标效用化。
 
     将原始指标值 x 转换为 [0,1] 正向效用值。
 
@@ -1038,7 +1038,7 @@ def compute_target_utility(
     delta_plus: float = 0.0,
     clip: bool = True,
 ) -> dict[str, FloatArray]:
-    """目标型指标效用化（第十五章 §3.2 统一非对称带死区形式）。
+    """目标型指标效用化（统一非对称带死区形式）。
 
     将原始指标值 x 转换为关于目标值 T 的 [0,1] 正向效用值。
 
@@ -1093,7 +1093,7 @@ def compute_gbid(
     q_B: float = 2.0,
     q_W: float = 2.0,
 ) -> dict[str, Any]:
-    """LLH-GBID 主计算 + 均衡分解（第十五章 §6—§9）。
+    """LLH-GBID 主计算 + 均衡分解。
 
     参数：
         u: 截断后效用矩阵，形状 (n_models, n_metrics)。
@@ -1214,7 +1214,7 @@ def gbid_sensitivity_q(
     dim_groups: Sequence[IntArray],
     q_grid: Sequence[tuple[float, float]] | None = None,
 ) -> dict[str, Any]:
-    """短板敏感性分析（第十五章 §11.1）。
+    """短板敏感性分析。
 
     参数：
         u, W, v, dim_groups: 同 compute_gbid。
@@ -1291,7 +1291,7 @@ def gbid_sensitivity_weights(
     kappa_W: float = 10.0,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """权重敏感性分析——两级 Dirichlet 随机权重（第十五章 §11.2）。
+    """权重敏感性分析——两级 Dirichlet 随机权重。
 
     参数：
         u, W, v, dim_groups, q_B, q_W: 同 compute_gbid。W/v 为主分析权重，作为 Dirichlet 中心。
@@ -1369,7 +1369,7 @@ def gbid_bootstrap(
     ci_level: float = 0.95,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """GBID/GBIDS 重采样统计推断（第十五章 §11.5）。
+    """GBID/GBIDS 重采样统计推断。
 
     参数：
         u_all: 效用矩阵，形状 (n_models, n_metrics, n_repeats)。
@@ -1414,7 +1414,7 @@ def gbid_bootstrap(
     gbids_mean = gbids_by_rep.mean(axis=1)
     gbids_sd = gbids_by_rep.std(ddof=1, axis=1)
 
-    # percentile bootstrap CI（§15.6 明确要求 percentile，非 BCa——不做偏差/加速校正）
+    # percentile bootstrap CI（取 percentile，非 BCa——不做偏差/加速校正）
     alpha = (1.0 - ci_level) / 2.0
     gbid_ci_lo = np.zeros(n_models)
     gbid_ci_hi = np.zeros(n_models)
@@ -1482,7 +1482,7 @@ def gbid_paper_paragraph(
     metric_names: Sequence[str] | None = None,
     top_metrics: Sequence[str] | None = None,
 ) -> str:
-    """生成 LLH-GBID 论文中文表述段落（第十五章 §15.9）。
+    """生成 LLH-GBID 论文中文表述段落。
 
     参数：
         model_name: 模型名称（如"所提出模型"）。
@@ -1963,7 +1963,7 @@ def capture_env_info(auto_freeze: bool = True) -> dict[str, Any]:
 
 
 def log_experiment_header(logger: Logger, header: dict[str, Any]) -> None:
-    """按第五章规范打印实验头部字段（强制内置 capture_env_info）。
+    """按统一格式打印实验头部字段（强制内置 capture_env_info）。
 
     本函数内部会自动调用 capture_env_info() 并合并到 header 前部，确保每次正式实验
     都会刷新 requirements.txt、记录 git commit、Python / PyTorch / CUDA / GPU 信息。

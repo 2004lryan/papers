@@ -4,7 +4,7 @@
 ------------------------------------
 稿件 §3.7 写了「按余量规则修正后 m_req 由 9 与 7 分别改为 11 与 8」，
 但这两个数字**是在稿件里手算的，任何脚本都没算过、任何工作簿都没有它们**。
-这与衰减比曾只硬编码在绘图脚本里是同一类坑，违反规程④：
+这与衰减比曾只硬编码在绘图脚本里是同一类坑，违反这一条：
 「任何写进论文的数字，必须由某个分析脚本计算并导出到工作簿」。
 
 本脚本把该规则形式化并落盘。它**不重跑任何模型**——退化轨迹与 P4 反解已由
@@ -34,9 +34,7 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-import os as _os_
-_OUTA = os.path.join(HERE, "..", "outputs")
-OUT = _OUTA if _os_.path.isdir(_OUTA) else os.path.join(HERE, "..", "04outputs")
+OUT = os.path.join(HERE, "..", "outputs")
 
 MARGIN = 0.01  # §3.7 余量规则：干净基线打 1% 折扣
 # 与 A9semisynth_v18.P4_TARGETS 保持一致（事前锁定，附录 H.3）

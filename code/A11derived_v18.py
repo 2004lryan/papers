@@ -49,8 +49,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from export_utils import write_script_workbook  # noqa: E402
 
 _H = os.path.dirname(os.path.abspath(__file__))
-_OUTA = os.path.join(_H, "..", "outputs")
-OUT = _OUTA if os.path.isdir(_OUTA) else os.path.join(_H, "..", "04outputs")
+OUT = os.path.join(_H, "..", "outputs")
 
 
 def _sheet(book: str, name: str) -> pd.DataFrame:
