@@ -5,11 +5,13 @@
 
   1. prep_apple → v18_apple_faces.parquet —— 苹果逐面 SSC + 配对光谱
      （A4formal、A6formal、A8meta、A11derived、A13checkpoint、A15maskcheck、A17designtable 读它；
-     93/94/95、A1consolidate、A2forensicfix 与 A8meta 直接读原始苹果表）。只对未公开的原始苹果数据运行：
+     93/94/95/96、A1consolidate、A2forensicfix、A8meta 与 A13checkpoint 直接读原始苹果表）。
+     只对未公开的原始苹果数据运行：
      `$HSI_DATA_ROOT/001_apple_hyperspectral_multiyear/` 下没有那两份原始表时跳过本段。
   2. prep_kiwi  → v18_kiwi_instr.parquet  —— 猕猴桃仪器侧子集（公开数据）。
-     97instrbudget、A12opscan 与 A1consolidate 直接读原始 CSV；A6formal、A8meta、A9semisynth、
-     A11derived、A13checkpoint、A16retrainterm 读本段写出的 parquet，重跑这几个脚本之前须先跑本脚本：
+     97instrbudget、A12opscan、A1consolidate 与 A13checkpoint 直接读原始 CSV；A6formal、A8meta、
+     A9semisynth、A11derived、A13checkpoint、A16retrainterm、A18maskreplay 读本段写出的 parquet，
+     重跑这几个脚本之前须先跑本脚本：
 
     export HSI_DATA_ROOT=/path/to/your/data   # 含 012_kiwifruit_nir_drymatter/kiwifruit_dat.csv
     python code/A3prep.py

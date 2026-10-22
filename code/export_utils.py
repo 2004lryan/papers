@@ -371,6 +371,9 @@ def write_excel_workbook(file_stem: str, sheets: dict[Any, Any]) -> str:
     write_script_workbook(__file__, sheets)；仅当确实需要项目级中枢报表且无
     对应中枢脚本时，工具内部可调用本函数（实属罕见，code review 默认拒绝）。
 
+    本仓唯一的例外是 A13checkpoint.py：脚本发布时去掉了文件名里的版本后缀，
+    它写的工作簿仍用稿件与对照表引用的名字 A13checkpoint_f1_v18.xlsx，故直接调用本函数。
+
     sheets 支持两种格式:
         {0: ('标题', df), 1: ('标题2', df2)}    # 自动套用 表a / 表b 命名
         {'自定义sheetname': df}                  # 直接使用键作为 sheet 名

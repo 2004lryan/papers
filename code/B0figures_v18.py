@@ -1,4 +1,4 @@
-"""C4′ 论文正图。
+"""论文正图。
 
 设计口径：
   · 禁止 matplotlib 默认样式；统一自定义 rcParams、无边框、浅网格、色盲友好配色。
@@ -51,7 +51,7 @@ mpl.rcParams.update({
     "lines.linewidth": 1.4, "lines.markersize": 4,
 })
 
-# ── 全部数值现场读自工作簿（一致性审计 HP-PHANTOM-RESULT / EF-001 的根治）────────
+# ── 全部数值现场读自工作簿（衰减比曾只存在于绘图常量里，此处根治）──────────────
 # 规程④：任何写进论文的数字必须由分析脚本计算并导出到工作簿；绘图脚本里的常量不算证据。
 # 本文件因此不再持有任何实测常量——下面每个值都在导入时从 outputs/*.xlsx 读出，
 # 读不到就直接抛错，绝不回退到硬编码（回退等于把假零变成假证据）。
@@ -471,7 +471,7 @@ def fig_e(lang: str) -> Figure:
     """两面板：(a) 退化轨迹 vs 预言 vs 结构上界；(b) 相对偏差随 m 收缩。
 
     **所有数值现场读自 outputs/A9semisynth_v18.xlsx**（含 cluster bootstrap CI 与
-    预言值），绘图脚本不重算、不硬编码——吸取 EF-001 的教训：绘图脚本里的常量不算证据。
+    预言值），绘图脚本不重算、不硬编码——吸取衰减比曾只硬编码在绘图脚本里的教训：绘图脚本里的常量不算证据。
     """
     t = TXT[lang]
     d = pd.read_excel(os.path.join(OUT, "A9semisynth_v18.xlsx"), sheet_name="退化轨迹")

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """A16retrainterm — 把式 (degrade) 的「重训不变性」由声明改为实测。
 
-起因（第十三轮外审的推导审计 F002,
-HP-ASSUMPTION-SMUGGLE, major, false_positive_risk=low）：
+起因（第十三轮外审的推导核查，判为主要问题：推导里夹带了未证明的假设）：
 
     式 (degrade) R²_pred(m) = R²_clean · σ_y² / (σ_y² + σ_f²/m) 把 R²_clean 原样带过，
     而 A9 的设定明写模型在**带噪标签上重训**、成分数**也用带噪标签选**。推导没有证明

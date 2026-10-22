@@ -39,7 +39,7 @@ diagnostics on **your own** data:
 
 | Dataset | Role in the paper | Status |
 |---|---|---|
-| **Apple, 633 fruit × 5 destructive faces** (Xinjiang Agricultural University, 2025, three origins) | Reference-side variance components, attainable ceiling, design rule, attenuation diagnostic | **Internal, not previously published.** Not redistributed here: the holding institution's data policy does not permit public release. They may be requested from the corresponding author by email, and are shared at the institution's discretion. Every quantity derived from them is in this folder. |
+| **Apple, 633 fruit × 5 destructive faces** (Xinjiang Agricultural University, 2025, three origins) | Reference-side variance components, attainable ceiling, design rule, attenuation diagnostic | **Internal, not previously published.** Not redistributed here: the holding institution's data policy does not permit public release. They may be requested from the corresponding author by email, and are shared at the institution's discretion. The statistics derived from them are in this folder. |
 | **Kiwifruit NIR dry matter / SSC** (5,418 fruit and 11,982 spectra; 4,318 fruit scanned on 2–5 devices) | Instrument-side error budget, semi-synthetic degradation test | Public dataset (figshare, doi:10.6084/m9.figshare.21747983.v1) — obtain it from its original source and place it under `$HSI_DATA_ROOT/012_kiwifruit_nir_drymatter/`. |
 | **DeepHS-Fruit time-series hyperspectral** (2023 five-species release) | Validation-protocol audit: the withdrawn acquisition-day reading and its controls (Supplementary S4) | Public dataset — obtain it from <https://github.com/cogsys-tuebingen/deephs_fruit> and place it under `$HSI_DATA_ROOT/003_deephs_fruit_hyperspectral/DeepHS-Fruit-2023-Datasets/`. |
 
@@ -79,6 +79,7 @@ python code/A3prep.py                     # kiwifruit csv -> 03data/processed/v1
 python code/97instrbudget_v18.py          # instrument-side error budget
 python code/A9semisynth_v18.py            # semi-synthetic degradation (pre-registered V9b)
 python code/A10margin_v18.py              # margin rule inversion + lookup
+python code/A18maskreplay.py             # kiwifruit missing-channel mask recomputed in the 30 outer training splits
 python code/A17designtable.py             # design table and single-face SD from the stored variance components
 python code/B0figures_v18.py              # all figures
 python code/B1graphabs.py                 # graphical abstract (HTML with inline SVG -> PDF via headless Chrome)
@@ -111,8 +112,8 @@ share a random stream).
 ## Layout
 
 ```
-code/       27 scripts + export_utils.py
-outputs/    23 result workbooks (.xlsx) + 5 files of raw per-run records (.json)
+code/       28 scripts + export_utils.py
+outputs/    24 result workbooks (.xlsx) + 5 files of raw per-run records (.json)
 figures/    the 7 figures of the manuscript (vector PDF) and the graphical abstract's HTML source
 docs/       pre-registered statistical protocol, claim–evidence map, dataset datasheets
 CITATION.cff  citation metadata
@@ -159,8 +160,9 @@ Run logs and model checkpoints are runtime products: the scripts create `logs/` 
 
 - `0NSTATISTICAL_PROTOCOL.md` — the analysis plan, cleaning rules and every pass criterion,
   **written down and archived before the final results were seen**. Appendix G records a
-  pre-registration whose premise turned out to be wrong (V9) and is **kept verbatim rather
-  than deleted**; Appendix H is its corrected successor (V9b) with no threshold changed.
+  pre-registration whose premise turned out to be wrong (V9) and is **kept rather than
+  deleted**, its plan and thresholds unchanged; Appendix H is its corrected successor (V9b) with
+  no threshold changed. Wording edits made to the file when it was released are logged in its §7.
 - `claim_evidence_map.md` — the claim-by-claim map: each claim bound to the script and
   workbook table it comes from (for the cross-architecture replay, the table that records
   each replayed value; the replay's intermediate products were not retained).
