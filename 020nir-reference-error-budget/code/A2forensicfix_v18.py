@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""A2forensicfix_v18 — 修复独立一致性审计查出的两条实证发现。
+"""A2forensicfix_v18 — 修复一致性核查查出的两条实证发现。
 
-该审计以零上下文、只读方式对代码与结果做交叉核对，逐条比对稿件断言与工作簿
-单元格；两条发现的原始记录见 docs/claim_evidence_map.md。
+该核查以只读方式对代码与结果做交叉核对，逐条比对稿件断言与工作簿
+单元格。
 
 ────────────────────────────────────────────────────────────────────────
-【修复 1】EF-001（critical, HP-PHANTOM-RESULT）
+【修复 1】衰减比无结果文件支撑（严重；对应预注册判据 V7）
     衰减比是论文六个点预测之一、也是三项交付物之一，却**从未被任何分析脚本
     计算或落盘**：数值只硬编码在 B0figures_v18.py:59 的常量 ("衰减比", 0.477, 0.514)，
     而 96satdiag_v18.py:40 的 docstring 写的是 0.515（同句还留着已作废的纯标签
     基线 0.3464）。本脚本按 94localsense 的完全相同口径重算并导出，另给出
     重复级配对自助置信区间——此前从未有过 CI。
 
-【修复 2】EF-003（major, HP-SCOPE-INFLATE）
+【修复 2】按天分组的效应混入外推退化（主要；对应预注册判据 V8）
     A1consolidate 表i 以 day_idx 为回归目标，而分组也用 day。按天留出时，被留出
     那天的目标值在训练集中整档缺失，故 RMSE 1.53→5.47 混合了两件事：
       (a) 去除同日采集的共享干扰（我们主张的泄漏效应）
@@ -187,7 +187,7 @@ def fix1_attenuation_ratio():
          "说明": f"{N_REPEAT} 次按果分组留出均值；**两个目标共用同一划分**（配对设计）"},
         {"量": "R² · 目标=5 面均值 SSC（y_fruit, raw）", "值": r2_fruit, "说明": "同上，同一划分"},
         {"量": "衰减比 实测 = R²_face / R²_fruit", "值": ratio,
-         "说明": "★ 论文第六个点预测的实测值，此前从未落盘（EF-001）"},
+         "说明": "★ 论文第六个点预测的实测值，此前从未落盘（V7）"},
         {"量": "衰减比 CI95 下限", "值": float(lo), "说明": f"重复级配对自助 B={N_BOOT}"},
         {"量": "衰减比 CI95 上限", "值": float(hi), "说明": "本文首次为该比值给出区间"},
         {"量": "理论值A：ICC = σ²a/(σ²a+σ²f)", "值": THEORY_ICC,
@@ -195,7 +195,7 @@ def fix1_attenuation_ratio():
         {"量": "理论值B：(σ²a+σ²f/5)/(σ²a+σ²f)", "值": THEORY_CORRECT,
          "说明": f"★ 本文实际用 5 面均值作目标，正确预言应为此值。在CI内？{in_ci(THEORY_CORRECT)}"},
         {"量": "B0figures 原硬编码实测值", "值": hardcoded,
-         "说明": "EF-001 指其无结果文件支撑；且其两个目标取自 RNG 序列中不同划分，非配对"},
+         "说明": "该值无结果文件支撑；且其两个目标取自 RNG 序列中不同划分，非配对"},
         {"量": "V7 判定（1=通过）", "值": float(v7), "说明": f"容差 {V7_TOL}"},
     ])
     return tab, ratio, v7
@@ -267,7 +267,7 @@ def fix2_day_control():
 
 def main() -> None:
     logger.log("=" * 70)
-    logger.log("A2forensicfix_v18 — 修复 独立一致性审计 EF-001 / EF-003")
+    logger.log("A2forensicfix_v18 — 修复 一致性核查的两条发现（V7 / V8）")
     logger.log(f"预注册：V7_TOL={V7_TOL} V8_RATIO={V8_RATIO} SEED={SEED} N_REPEAT={N_REPEAT}")
     logger.log("=" * 70)
 
@@ -275,8 +275,8 @@ def main() -> None:
     tab2, tab3 = fix2_day_control()
 
     out = write_script_workbook(__file__, {
-        0: ("衰减比（EF-001 修复）", tab1),
-        1: ("真实标签下按果vs按天（EF-003 对照）", tab2),
+        0: ("衰减比（V7 可追溯）", tab1),
+        1: ("真实标签下按果vs按天（V8 对照）", tab2),
         2: ("V8 预注册判定", tab3),
     })
     logger.log("=" * 70)

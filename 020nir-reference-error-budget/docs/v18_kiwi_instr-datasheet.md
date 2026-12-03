@@ -31,7 +31,7 @@ DM/SSC 为破坏性实测，单次测定，无重复读数，故参考值不确�
 
 ## 预处理流程指针
 
-`code/A3prep.py::prep_kiwi`（预处理步骤 A3prep_server_v18 的猕猴桃一段）。仅做 dropna 与全缺波段剔除，不做任何光谱变换（SNV/求导在各分析脚本内按需施加）。
+`code/A3prep.py::prep_kiwi`。仅做 dropna 与全缺波段剔除，不做任何光谱变换（SNV/求导在各分析脚本内按需施加）。
 
 ## 伦理标签
 

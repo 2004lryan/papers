@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """A8meta_v18 — 把稿件里的「数据集元信息」类断言实测落盘，补齐可采信证据。
 
-起因（claim audit R6 · findings 2/3）：稿件正文里有一批**元信息**断言在工作簿里查不到出处——
-猕猴桃波长范围 402-1065 nm、苹果每果 5 面的采样几何、633 果/3149 行、姊妹稿 015 所用的
+起因（数字核查第 6 轮）：稿件正文里有一批**元信息**断言在工作簿里查不到出处——
+猕猴桃波长范围 402-1065 nm、苹果每果 5 面的采样几何、633 果/3149 行、同组另一稿件所用的
 2025 三产地子集样本量（山东 179 / 新疆 166 / 甘肃 225）、DeepHS 采集日与成像日序一一对应。
-这些数字本身没错，但审计只认工作簿、不认 `.md` 数据卡里的自述，因而全部记为 missing_evidence。
+这些数字本身没错，但核查只认工作簿、不认 `.md` 数据卡里的自述，因而全部记为缺证据。
 
-本脚本**不做任何建模**，只把这些量从产物 parquet（以及 015 的公开产物 npz）**实测**出来，
-逐条带上「从哪个文件、怎么算的」写进工作簿，使其可被零上下文审计核验。
+本脚本**不做任何建模**，只把这些量从产物 parquet（以及同组另一稿件的预处理产物 npz）**实测**出来，
+逐条带上「从哪个文件、怎么算的」写进工作簿，使其可直接从工作簿核验。
 
 关于「苹果 5 面采样几何」：数据本身只能证明**每果恰好 5 个具名面**（顶部/底部/侧面1-3），
 **不能证明侧面之间相隔 120°**——后者是采集方案的记录，属外部元信息。本脚本如实区分这两者，
@@ -39,7 +39,7 @@ import os
 # 数据根目录：默认取环境变量 HSI_DATA_ROOT，未设时回退到 ../data
 # 原始数据集见 README 的「数据可用性」一节；001/002 为新疆农业大学内部数据，未随本仓库发布。
 DATA_ROOT = os.environ.get("HSI_DATA_ROOT", os.path.join(os.path.dirname(__file__), "..", "data"))
-D015 = os.path.join(os.environ.get("SIBLING_015_DIR", "../015"),
+SIBLING_NPZ = os.path.join(os.environ.get("SIBLING_DIR", "../sibling"),
                     "03data", "processed", "benchmarks", "apple.npz")
 
 logger = Logger(__file__)
@@ -73,7 +73,7 @@ def main() -> None:
         f"参考值表清洗后 {kept.shape[0]} 果 × {kept.shape[1]} 面 = {kept.size} 次测定；"
         f"逐果非缺失面数全为 5 = {bool(kept.notna().sum(1).eq(5).all())}",
         "读糖度 CSV，剔含 >20 °Brix 的整果后逐果计非缺失面数",
-        "05data/001_.../新疆-山东-甘肃苹果糖度数据2025.csv")
+        "$HSI_DATA_ROOT/001_apple_hyperspectral_multiyear/新疆-山东-甘肃苹果糖度数据2025.csv")
     cnt = per_fruit.value_counts().sort_index().to_dict()
     add("光谱配对表：面数分布（**非**完全平衡，与上一行是两张表）",
         f"面名={faces}；逐果面数分布={cnt}；配对损失 {kept.size - len(ap)} 行",
@@ -119,26 +119,26 @@ def main() -> None:
         f"storage_days {int(tj['storage_days'].notna().sum())}",
         "非缺失计数", "v18_deephs_traj.parquet")
 
-    # ── 姊妹稿 015 的数据重叠声明 ─────────────────────────────────────────
-    if os.path.exists(D015):
-        z = np.load(D015, allow_pickle=True)
+    # ── 同组另一稿件的数据重叠声明 ───────────────────────────────────────
+    if os.path.exists(SIBLING_NPZ):
+        z = np.load(SIBLING_NPZ, allow_pickle=True)
         got = {}
         for tag, key in (("山东", "2025_山东_B"), ("新疆", "2025_新疆_B"),
                          ("甘肃", "2025_甘肃_B")):
             if f"X__{key}" in z:
                 got[tag] = int(z[f"X__{key}"].shape[0])
-        add("姊妹稿 015 所用 2025 三产地子集：山东 179 / 新疆 166 / 甘肃 225",
+        add("同组另一稿件所用 2025 三产地子集：山东 179 / 新疆 166 / 甘肃 225",
             " / ".join(f"{k} {v}" for k, v in got.items()),
-            "读 015 产物 npz，取各域 X 的行数（只读，不修改）",
-            "015 03data/processed/benchmarks/apple.npz")
-        add("015 每果一条谱、一个整果标签（本文用的逐面结构 015 未使用）",
+            "读该稿件的预处理产物 npz，取各域 X 的行数（只读，不修改）",
+            "该稿件的预处理产物 benchmarks/apple.npz")
+        add("该稿件每果一条谱、一个整果标签（本文用的逐面结构该稿件未使用）",
             f"该 npz 每域 X 形状 = (n果, {z['X__2025_山东_B'].shape[1]} 波段)，"
             f"Y 形状 = (n果, 1) —— 无逐面维度",
             "检查 X/Y 的维数：仅果×波段、果×1，不含面维",
-            "015 03data/processed/benchmarks/apple.npz")
+            "该稿件的预处理产物 benchmarks/apple.npz")
     else:
-        add("姊妹稿 015 子集样本量", "无法核验（015 产物不可达）",
-            "文件不存在", D015)
+        add("同组另一稿件的子集样本量", "无法核验（该稿件的产物不可达）",
+            "文件不存在", SIBLING_NPZ)
 
     tab_a = pd.DataFrame(rows)
 
@@ -146,16 +146,16 @@ def main() -> None:
     tab_b = pd.DataFrame([
         {"稿件断言": "三个侧面沿赤道带每旋转 120° 取样",
          "为何数据无法证明": "产物只记录面名（侧面1/2/3），不含角度字段；120° 是采集方案的记录",
-         "证据类型": "外部元信息（采集方案）", "指针": "03data/processed/v18_apple_faces-datasheet.md"},
-        {"稿件断言": "新疆农业大学 2025 年自行采集、单批次",
+         "证据类型": "外部元信息（采集方案）", "指针": "docs/v18_apple_faces-datasheet.md"},
+        {"稿件断言": "新疆农业大学 2025 年自行采集，苹果购自同一批发市场的同一次采购",
          "为何数据无法证明": "产物不含采集日期与批次字段",
-         "证据类型": "外部元信息（采集记录）", "指针": "03data/processed/v18_apple_faces-datasheet.md"},
+         "证据类型": "外部元信息（采集记录）", "指针": "docs/v18_apple_faces-datasheet.md"},
         {"稿件断言": "数显折光仪标称精度 ±0.2 °Brix",
          "为何数据无法证明": "仪器标称值来自厂商规格书，不在数据内",
-         "证据类型": "外部元信息（仪器规格）", "指针": "03data/processed/v18_apple_faces-datasheet.md"},
+         "证据类型": "外部元信息（仪器规格）", "指针": "docs/v18_apple_faces-datasheet.md"},
         {"稿件断言": "引言所引文献典型值 R²>0.85、RMSEP 0.5–1.0 °Brix",
          "为何数据无法证明": "属文献引用，不是本文实验产物",
-         "证据类型": "文献引用（归 citation-audit 核验）", "指针": "ref3 / ref6 / ref7"},
+         "证据类型": "文献引用（归引用核验）", "指针": "ref3 / ref6 / ref7"},
     ])
 
     for _, r in tab_a.iterrows():

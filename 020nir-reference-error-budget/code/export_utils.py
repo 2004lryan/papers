@@ -84,7 +84,7 @@ FORMAL_STAGES: frozenset[str] = frozenset(
 
 
 # ─── 路径管理 ────────────────────────────────────────────────────────────────────
-# 本仓库布局：code/ outputs/ figures/ docs/ paper/。原始数据不随仓库发布，
+# 本仓库布局：code/ outputs/ figures/ docs/。原始数据不随仓库发布，
 # 其位置由环境变量 HSI_DATA_ROOT 指定，见 README 的「数据可用性」一节。
 # logs/ 与 checkpoints/ 是运行时产物，运行时自动创建，不随仓库发布。
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -371,6 +371,9 @@ def write_excel_workbook(file_stem: str, sheets: dict[Any, Any]) -> str:
     write_script_workbook(__file__, sheets)；仅当确实需要项目级中枢报表且无
     对应中枢脚本时，工具内部可调用本函数（实属罕见，code review 默认拒绝）。
 
+    本仓唯一的例外是 A13checkpoint.py：脚本发布时去掉了文件名里的版本后缀，
+    它写的工作簿仍用稿件与对照表引用的名字 A13checkpoint_f1_v18.xlsx，故直接调用本函数。
+
     sheets 支持两种格式:
         {0: ('标题', df), 1: ('标题2', df2)}    # 自动套用 表a / 表b 命名
         {'自定义sheetname': df}                  # 直接使用键作为 sheet 名
@@ -608,7 +611,84 @@ def save_best_checkpoint(
     }
 
 
-# ─── 结果与指标 ───────────────────────────────────────────────────────────────────
+def save_sklearn_checkpoint(
+    model: Any,
+    run_name: str,
+    model_card_fields: dict[str, Any],
+    *,
+    tag: str = "best",
+    extra_state: dict[str, Any] | None = None,
+) -> dict[str, str]:
+    """非 torch 模型（sklearn 估计器、闭式模型的参数字典等）的 checkpoint 落盘入口。
+
+    与 `save_best_checkpoint` 同权：单次调用完成 joblib.dump → SHA-256 → write_model_card，
+    落到 `checkpoints/<run_name>/<tag>.joblib`。本文的主力模型是 sklearn PLS，
+    `save_best_checkpoint` 只收 torch.nn.Module，它们经由这里落盘。
+
+    落盘格式用 `joblib` 而非 `pickle`：sklearn 官方推荐，对模型内部的大 numpy 数组
+    做专门优化。
+
+    模型卡字段口径（`_MODELCARD_REQUIRED` 全部必填，与 torch 通道一致）：
+        - `arch`   : 估计器类名 + 关键结构（如 "PLSRegression(n_components=12)"）
+        - `params` : 有意义的规模量（如 "coef_ shape=(215,3)"）
+        - `flops`  : sklearn 估计器通常无意义，填 "N/A"
+        - `stage='formal'` 时同样强制 `training_hardware` 以 'cuda' 开头且
+          `deterministic_guarantee='full'`；纯 CPU 的 sklearn 模型用别的 stage 标签。
+
+    参数：
+        model: 任意可被 joblib 序列化的对象。
+        run_name: 与日志前缀一致的字符串。
+        model_card_fields: 模型卡字段；'ckpt_sha' 会被本函数覆盖。
+        tag: "best" 或 "last"。
+        extra_state: 可选附加状态（如成分数、训练集形状），与模型一起打包落盘。
+
+    返回：{ckpt_path, sha256, run_dir, model_card_path}
+    """
+    import joblib
+
+    if tag not in ("best", "last"):
+        raise ValueError(f"tag 必须是 'best' 或 'last'，收到: {tag!r}")
+    run_dir = os.path.join(CHECKPOINTS_DIR, sanitize_filename(run_name))
+    os.makedirs(run_dir, exist_ok=True)
+    ckpt_path = os.path.join(run_dir, f"{tag}.joblib")
+    payload: dict[str, Any] = {
+        "model": model,
+        "run_name": run_name,
+        "tag": tag,
+        "estimator_class": type(model).__name__,
+        "saved_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+    if extra_state is not None:
+        payload["extra_state"] = extra_state
+    joblib.dump(payload, ckpt_path)
+    sha256 = compute_sha256(ckpt_path)
+    fields = {**model_card_fields, "ckpt_sha": sha256}
+    model_card_path = write_model_card(run_name, fields)
+    return {
+        "ckpt_path": ckpt_path,
+        "sha256": sha256,
+        "run_dir": run_dir,
+        "model_card_path": model_card_path,
+    }
+
+
+def save_checkpoint(
+    model: Any,
+    run_name: str,
+    model_card_fields: dict[str, Any],
+    *,
+    tag: str = "best",
+    **kwargs: Any,
+) -> dict[str, str]:
+    """checkpoint 落盘的统一入口：`torch.nn.Module` 走 `save_best_checkpoint`，其余一切走
+    `save_sklearn_checkpoint`。两条通道各自的校验（模型卡必填字段、stage='formal' 时的
+    cuda + full 校验）都不因走本入口而放松。"""
+    if isinstance(model, torch.nn.Module):
+        return save_best_checkpoint(model, run_name, model_card_fields, tag=tag, **kwargs)
+    return save_sklearn_checkpoint(model, run_name, model_card_fields, tag=tag, **kwargs)
+
+
+# ─── 结果与指标───────────────────────────────────────────────────────────────────
 def save_predictions(
     predictions_df: pd.DataFrame, file_stem: str, suffix: str = "predictions"
 ) -> str:
@@ -872,7 +952,7 @@ _GBID_Q_GRID_DEFAULT: tuple[tuple[float, float], ...] = (
     (2.0, 3.0),
     (3.0, 3.0),
 )
-"""短板敏感性分析默认 q 网格（第十五章 §15.5）。"""
+"""短板敏感性分析默认 q 网格。"""
 
 _GBID_EPS: float = 1e-10
 """GBID 数值稳定小量，防止除零和 log(0)。"""
@@ -908,7 +988,7 @@ def compute_utility(
     s: float = 1.0,
     clip: bool = True,
 ) -> dict[str, FloatArray]:
-    """单指标效用化（第十五章 §3.1—§3.3）。
+    """单指标效用化。
 
     将原始指标值 x 转换为 [0,1] 正向效用值。
 
@@ -958,7 +1038,7 @@ def compute_target_utility(
     delta_plus: float = 0.0,
     clip: bool = True,
 ) -> dict[str, FloatArray]:
-    """目标型指标效用化（第十五章 §3.2 统一非对称带死区形式）。
+    """目标型指标效用化（统一非对称带死区形式）。
 
     将原始指标值 x 转换为关于目标值 T 的 [0,1] 正向效用值。
 
@@ -1013,7 +1093,7 @@ def compute_gbid(
     q_B: float = 2.0,
     q_W: float = 2.0,
 ) -> dict[str, Any]:
-    """LLH-GBID 主计算 + 均衡分解（第十五章 §6—§9）。
+    """LLH-GBID 主计算 + 均衡分解。
 
     参数：
         u: 截断后效用矩阵，形状 (n_models, n_metrics)。
@@ -1134,7 +1214,7 @@ def gbid_sensitivity_q(
     dim_groups: Sequence[IntArray],
     q_grid: Sequence[tuple[float, float]] | None = None,
 ) -> dict[str, Any]:
-    """短板敏感性分析（第十五章 §11.1）。
+    """短板敏感性分析。
 
     参数：
         u, W, v, dim_groups: 同 compute_gbid。
@@ -1211,7 +1291,7 @@ def gbid_sensitivity_weights(
     kappa_W: float = 10.0,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """权重敏感性分析——两级 Dirichlet 随机权重（第十五章 §11.2）。
+    """权重敏感性分析——两级 Dirichlet 随机权重。
 
     参数：
         u, W, v, dim_groups, q_B, q_W: 同 compute_gbid。W/v 为主分析权重，作为 Dirichlet 中心。
@@ -1289,7 +1369,7 @@ def gbid_bootstrap(
     ci_level: float = 0.95,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """GBID/GBIDS 重采样统计推断（第十五章 §11.5）。
+    """GBID/GBIDS 重采样统计推断。
 
     参数：
         u_all: 效用矩阵，形状 (n_models, n_metrics, n_repeats)。
@@ -1334,7 +1414,7 @@ def gbid_bootstrap(
     gbids_mean = gbids_by_rep.mean(axis=1)
     gbids_sd = gbids_by_rep.std(ddof=1, axis=1)
 
-    # percentile bootstrap CI（§15.6 明确要求 percentile，非 BCa——不做偏差/加速校正）
+    # percentile bootstrap CI（取 percentile，非 BCa——不做偏差/加速校正）
     alpha = (1.0 - ci_level) / 2.0
     gbid_ci_lo = np.zeros(n_models)
     gbid_ci_hi = np.zeros(n_models)
@@ -1402,7 +1482,7 @@ def gbid_paper_paragraph(
     metric_names: Sequence[str] | None = None,
     top_metrics: Sequence[str] | None = None,
 ) -> str:
-    """生成 LLH-GBID 论文中文表述段落（第十五章 §15.9）。
+    """生成 LLH-GBID 论文中文表述段落。
 
     参数：
         model_name: 模型名称（如"所提出模型"）。
@@ -1883,7 +1963,7 @@ def capture_env_info(auto_freeze: bool = True) -> dict[str, Any]:
 
 
 def log_experiment_header(logger: Logger, header: dict[str, Any]) -> None:
-    """按第五章规范打印实验头部字段（强制内置 capture_env_info）。
+    """按统一格式打印实验头部字段（强制内置 capture_env_info）。
 
     本函数内部会自动调用 capture_env_info() 并合并到 header 前部，确保每次正式实验
     都会刷新 requirements.txt、记录 git commit、Python / PyTorch / CUDA / GPU 信息。

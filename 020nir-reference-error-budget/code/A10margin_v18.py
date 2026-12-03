@@ -1,10 +1,10 @@
 """A10margin_v18 —— 余量规则（干净基线打 1% 折扣）的反解与实测查表。
 
-引入原因（claim audit R8，2026-07-25）
+引入原因（数字核查第 8 轮，2026-07-25）
 ------------------------------------
 稿件 §3.7 写了「按余量规则修正后 m_req 由 9 与 7 分别改为 11 与 8」，
 但这两个数字**是在稿件里手算的，任何脚本都没算过、任何工作簿都没有它们**。
-这与 EF-001（衰减比只硬编码在绘图脚本里）是同一类坑，违反规程④：
+这与衰减比曾只硬编码在绘图脚本里是同一类坑，违反这一条：
 「任何写进论文的数字，必须由某个分析脚本计算并导出到工作簿」。
 
 本脚本把该规则形式化并落盘。它**不重跑任何模型**——退化轨迹与 P4 反解已由
@@ -15,7 +15,7 @@
     R²_clean' = (1 - MARGIN) · R²_clean                     # MARGIN = 0.01
     m_req'    = ceil[ (σf²/σy²) · R²_t / (R²_clean' - R²_t) ]
 
-注意分母用 σy² 而非 σa²：半合成设置下模型可感知整个干净标签（见 §M17 四段式）。
+注意分母用 σy² 而非 σa²：半合成设置下模型可感知整个干净标签。
 这与式(6) 同型，只是把 R²_clean 换成打折后的 R²_clean'。
 
 诚实性约束（本脚本刻意实现的）
@@ -34,9 +34,7 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-import os as _os_
-_OUTA = os.path.join(HERE, "..", "outputs")
-OUT = _OUTA if _os_.path.isdir(_OUTA) else os.path.join(HERE, "..", "04outputs")
+OUT = os.path.join(HERE, "..", "outputs")
 
 MARGIN = 0.01  # §3.7 余量规则：干净基线打 1% 折扣
 # 与 A9semisynth_v18.P4_TARGETS 保持一致（事前锁定，附录 H.3）
@@ -114,7 +112,7 @@ def main() -> None:
     # 只有「余量规则真的改变了 m_req」的目标才构成对该规则的检验：修正前后 m_req 相同的
     # 目标在修正前就已达标，规则在它们身上什么也没做。此前 n_direct 直接数「最后达标的」，
     # 把这两个也算了进去，得出 3/4，与正文的「仅一例被实测直接验证」自相矛盾。
-    # （一致性审计 HP-PHANTOM-RESULT，2026-07-26）
+    # （一致性核查，2026-07-26）
     changed = blind[blind["**修正 m_req**"] != blind["原 m_req"]]
     n_unchanged = len(blind) - len(changed)
     n_direct = int((changed["修正后是否达标（均值口径）"] == "达标").sum())

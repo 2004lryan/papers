@@ -1,9 +1,8 @@
-"""C4′ 论文正图（投稿版，中英双语）。
+"""论文正图。
 
 设计口径：
   · 禁止 matplotlib 默认样式；统一自定义 rcParams、无边框、浅网格、色盲友好配色。
   · 每张图的每个数字都必须能追到 outputs/*.xlsx，不得手填。
-  · 中英双语版本数据/配色/字号/版式完全一致，只切文本。
 
 图清单
   图a  参考值侧：果内 SSC 变异的规模、分产地差异、可达 R² 上界曲线
@@ -30,8 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from export_utils import save_figure_bilingual, setup_chinese_font  # noqa: E402
 
 _H = os.path.dirname(os.path.abspath(__file__))
-_OUTA = os.path.join(_H, "..", "outputs")
-OUT = _OUTA if os.path.isdir(_OUTA) else os.path.join(_H, "..", "04outputs")
+OUT = os.path.join(_H, "..", "outputs")
 
 # ── 色盲友好调色板（Okabe–Ito）──────────────────────────────────────────────
 C_BLUE, C_ORANGE, C_GREEN = "#0072B2", "#E69F00", "#009E73"
@@ -52,8 +50,8 @@ mpl.rcParams.update({
     "lines.linewidth": 1.4, "lines.markersize": 4,
 })
 
-# ── 全部数值现场读自工作簿（一致性审计 HP-PHANTOM-RESULT / EF-001 的根治）────────
-# 规程④：任何写进论文的数字必须由分析脚本计算并导出到工作簿；绘图脚本里的常量不算证据。
+# ── 全部数值现场读自工作簿（衰减比曾只存在于绘图常量里，此处根治）──────────────
+# 任何写进论文的数字必须由分析脚本计算并导出到工作簿；绘图脚本里的常量不算证据。
 # 本文件因此不再持有任何实测常量——下面每个值都在导入时从 outputs/*.xlsx 读出，
 # 读不到就直接抛错，绝不回退到硬编码（回退等于把假零变成假证据）。
 def _sheet(book: str, name: str) -> pd.DataFrame:
@@ -83,7 +81,7 @@ RANGE_PCTL = {p: _pick(_AMP, "指标", f"果内极差 P{p}") for p in (10, 25, 5
 REFRACT = _pick(_AMP, "指标", "折光仪标称精度")
 SD_WITHIN_MED = _pick(_AMP, "指标", "果内 5 面 SD（中位数）")
 
-# --- 图 b 的六个点预测：93sscceiling 表a + A5aggregate 表b ---
+# --- 图 b 的六个点预测：93sscceiling 表h + A5aggregate 表b ---
 _PP = _sheet("93sscceiling", "表h：光谱侧结构核验")
 _ATT = _sheet("A5aggregate", "表b：衰减比（均值之比）")
 
@@ -292,7 +290,7 @@ def fig_a(lang: str) -> Figure:
     # 工作簿里的 ICC CI95。此前写作 VAR_APPLE*(ICC_LO/ICC) —— 那是按比例缩放 σ²a，
     # 而 ICC=σ²a/(σ²a+σ²f) 不是 σ²a 的线性函数，缩放后 m=1 处只得到 [0.4546, 0.4961]，
     # **宽度只有真实 CI（[0.436,0.515]）的 53%，把不确定性画窄了**。
-    # （一致性审计发现，2026-07-26）
+    # （一致性核查发现，2026-07-26）
     lo, hi = _var_apple_from_icc(ICC_LO), _var_apple_from_icc(ICC_HI)
     ax3.fill_between(m, lo / (lo + VAR_FACE / m), hi / (hi + VAR_FACE / m),
                      color=C_BLUE, alpha=0.15, lw=0, zorder=1)
@@ -392,10 +390,10 @@ def fig_c(lang: str) -> Figure:
 
 # ── 图 d ─────────────────────────────────────────────────────────────────────
 def fig_d(lang: str) -> Figure:
-    """正文图 d：**仅**苹果个体级泄漏（已确证的一条）。
+    """图 d（稿件图 S2）：**仅**苹果个体级泄漏（已确证的一条）。
 
-    2026-07-26 起，时序「目标由分组变量派生」那一面板移入补充材料（图 S1），
-    正文只保留被控制实验确证的个体级泄漏——见 Elsevier_*.tex §3.5 与 Supplementary_*.tex。
+    2026-07-26 起，时序「目标由分组变量派生」那一面板另成图 S1，本图只画被控制实验确证的
+    个体级泄漏；修订中本图也移入补充材料，为图 S2——见正文 §3.4 与补充材料 S4。
     """
     t, L = TXT[lang], LBL[lang]
     fig = Figure(figsize=(3.5, 2.6))
@@ -472,7 +470,7 @@ def fig_e(lang: str) -> Figure:
     """两面板：(a) 退化轨迹 vs 预言 vs 结构上界；(b) 相对偏差随 m 收缩。
 
     **所有数值现场读自 outputs/A9semisynth_v18.xlsx**（含 cluster bootstrap CI 与
-    预言值），绘图脚本不重算、不硬编码——吸取 EF-001 的教训：绘图脚本里的常量不算证据。
+    预言值），绘图脚本不重算、不硬编码——吸取衰减比曾只硬编码在绘图脚本里的教训：绘图脚本里的常量不算证据。
     """
     t = TXT[lang]
     d = pd.read_excel(os.path.join(OUT, "A9semisynth_v18.xlsx"), sheet_name="退化轨迹")

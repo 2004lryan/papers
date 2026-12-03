@@ -1,10 +1,10 @@
 """
-92xferpilot_v18.py: v18 候选 C1 的建设性 pilot——无标签结构化算子 vs 经典校准迁移
+92xferpilot_v18.py: 早期候选方向（跨仪器函数型观测算子）的建设性 pilot——无标签结构化算子 vs 经典校准迁移
 
 背景（为什么跑这个脚本）:
-    预投稿评审指出 C1 的设计缺陷：四条预注册 kill criterion 全是 RMSEP 口径，
-    而 C1 自认 RMSEP 降幅不足以支撑 novelty —— 等于 pilot 根本不检验它的核心主张。
-    C1 真正的卖点是「**同一个仅用光谱（不用任何化学标签）估出的算子，能同时改善全部化学终点**」。
+    预投稿评审指出该方向的设计缺陷：四条预注册 kill criterion 全是 RMSEP 口径，
+    而该方向自认 RMSEP 降幅不足以支撑 novelty —— 等于 pilot 根本不检验它的核心主张。
+    该方向真正的卖点是「**同一个仅用光谱（不用任何化学标签）估出的算子，能同时改善全部化学终点**」。
     本脚本直接检验这一条，并把主交付物从"不可能性结果"翻转为"能不能打赢 PDS"的建设性问题。
 
 协议（严格防泄漏）:
@@ -16,13 +16,11 @@
 对比方法:
     none  无迁移直接套用       DS    直接标准化（PCR 正则）
     PDS   分段直接标准化       affine 共享逐波长增益+基线
-    ours  共享逐波长仿射 + 秩 r 低秩残差算子（= C1 的结构化算子最简实现）
+    ours  共享逐波长仿射 + 秩 r 低秩残差算子（= 该方向的结构化算子最简实现）
 
 核心判据（非 RMSEP 口径，回应该意见）:
     - 跨终点一致性: 同一算子在全部 4 个（036）/3 个（037）终点上是否**同时**改善
     - 算子稳定性 : 不同桥接抽样下算子的相关（bootstrap 稳定性）
-
-方法论证: 见 docs/0NMETHOD_LEDGER.md §M3 / §M5 / §M6。
 
 运行方式:
     cd <project root>
@@ -139,7 +137,7 @@ def fit_affine(src_b: np.ndarray, tgt_b: np.ndarray, lam: float = 0.0) -> Any:
 
     lam = 0 时退化为逐波长独立最小二乘（无正则，桥接样本少时必过拟合）；
     lam > 0 时对 a(λ)、b(λ) 加 Sobolev 二阶粗糙罚，使算子沿波长光滑——
-    这才是候选 C1 真正提出的"函数型"算子，而非逐点独立拟合。
+    这才是该候选方向真正提出的"函数型"算子，而非逐点独立拟合。
     """
     p = src_b.shape[1]
     if lam <= 0:
@@ -186,7 +184,7 @@ def _pick_lambda(src_b: np.ndarray, tgt_b: np.ndarray) -> float:
 
 def fit_ours(src_b: np.ndarray, tgt_b: np.ndarray, rank: int = LOWRANK_R,
              lam: float | None = None) -> Any:
-    """C1 的结构化算子：**Sobolev 平滑的**共享逐波长仿射 + 秩 r 低秩残差算子。"""
+    """该候选方向的结构化算子：**Sobolev 平滑的**共享逐波长仿射 + 秩 r 低秩残差算子。"""
     if lam is None:
         lam = _pick_lambda(src_b, tgt_b)
     aff, (a, b) = fit_affine(src_b, tgt_b, lam=lam)
@@ -313,7 +311,7 @@ def main() -> None:
     logger = get_logger("92xferpilot_v18")
     log_experiment_header(logger, {
         "脚本": "92xferpilot_v18.py",
-        "目的": "C1 建设性 pilot：无标签结构化算子 vs DS/PDS/affine/无迁移",
+        "目的": "候选方向的建设性 pilot：无标签结构化算子 vs DS/PDS/affine/无迁移",
         "协议": "样本ID划分 T/E；桥接 B⊂T 只用光谱不用标签；PLS 主模型只在源仪器 T 上训练；评估在目标仪器 E",
         "重复": N_REPEAT, "桥接规模": str(BRIDGE_SIZES), "种子": f"{SEED} (Pilot dev)",
         "设备": str(device), "阶段": "pilot",

@@ -1,10 +1,65 @@
+# ─── Raw / restricted data (NEVER commit) ───────────────────────────
+# The apple data (Xinjiang Agricultural University, unpublished) are not
+# redistributed; the public datasets are obtained from their sources.
+data/
+*.mat
+*.bil
+*.bsq
+*.hdr
+*.bin
+*.tif
+*.tiff
+*.img
+*.lan
+*.raw
+*.dat
+*.csv
+*.npz
+*.npy
+*.parquet
+
+# ─── Manuscript sources and builds ──────────────────────────────────
+paper/
+*.tex
+
+# ─── Model weights / large binaries ─────────────────────────────────
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.safetensors
+checkpoints/
+
+# ─── Credentials / secrets (NEVER commit) ───────────────────────────
+.env
+*.env
+*api*key*
+*apikey*
+*token*
+*secret*
+*credential*
+id_rsa*
+*.pem
+api.json
+
+# ─── Experiment tracking / logs ─────────────────────────────────────
+wandb/
+logs/
+*.log
+
+# ─── Python / tooling caches ────────────────────────────────────────
 __pycache__/
 *.pyc
-.DS_Store
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ─── OS / editor cruft ──────────────────────────────────────────────
 ._*
-# 原始数据一律不进仓库（001/002 为新疆农业大学内部数据，未公开发布）
-data/
-*.npz
-*.parquet
-logs/
-checkpoints/
+.DS_Store
+.vscode/
+.idea/
