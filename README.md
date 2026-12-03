@@ -98,6 +98,16 @@ checksums of every raw archive, and are available from the corresponding author 
 request. The five public datasets are downloadable from their official sources (`data/DATA.md`,
 `code/fetch_datasets.py --list`).
 
+## Getting the code
+
+The code is in the `016apple-nir-crossyear/` folder of the papers repository
+(<https://github.com/2004lryan/papers/tree/main/016apple-nir-crossyear>):
+
+```bash
+git clone https://github.com/2004lryan/papers.git
+cd papers/016apple-nir-crossyear
+```
+
 ## Environment
 
 Python 3.13; `pip install -r requirements.txt` (versions of the reported runs). Encoders were
