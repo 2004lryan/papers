@@ -179,7 +179,7 @@ T1_ARMS = {
     "en": [
         ("R", "R, source only"),
         ("R_ckpt", r"R\textsubscript{ckpt}, held-out checkpoint"),
-        ("S_size", r"S\textsubscript{size}, equal size"),
+        ("S_size", r"S\textsubscript{size}, matched size"),
         ("S_shuf", r"S\textsubscript{shuf}, shuffled labels"),
         ("S_src", r"S\textsubscript{src}, target exposure"),
         ("S_pool", r"S\textsubscript{pool}, pooled"),
@@ -187,7 +187,7 @@ T1_ARMS = {
     "zh": [
         ("R", "R，仅源域"),
         ("R_ckpt", r"R\textsubscript{ckpt}，留出年选检查点"),
-        ("S_size", r"S\textsubscript{size}，等样本量"),
+        ("S_size", r"S\textsubscript{size}，样本量匹配"),
         ("S_shuf", r"S\textsubscript{shuf}，标签置乱"),
         ("S_src", r"S\textsubscript{src}，目标暴露"),
         ("S_pool", r"S\textsubscript{pool}，合并池"),
