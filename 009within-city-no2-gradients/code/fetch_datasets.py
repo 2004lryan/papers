@@ -2,7 +2,7 @@
 
 The tables are not redistributed in this repository (see data/DATA.md for sources and licences); they are
 available from the corresponding author on reasonable request. Place each file at the path listed here,
-relative to the repository root, then run
+relative to this folder, then run
 
     python code/fetch_datasets.py --list      # paths and SHA-256 checksums
     python code/fetch_datasets.py --verify    # check the SHA-256 of every file that is present
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# id -> (title, path relative to the repository root, SHA-256)
+# id -> (title, path relative to this folder, SHA-256)
 TABLES: dict[str, tuple[str, str, str]] = {
     "station-annual-panel": (
         "Station annual panel, 2015-2024",

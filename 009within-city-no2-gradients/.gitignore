@@ -19,6 +19,14 @@ data/**/*.gz
 data/**/*.zip
 data/**/*.jpg
 data/raw/
+# Tables and arrays in any folder
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.npz
+*.npy
 # generated workbooks, figures and logs
 outputs/
 

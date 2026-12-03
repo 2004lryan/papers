@@ -23,6 +23,17 @@ faster, by 84.6%. By 2020 the NO₂ gradient had completed 77% (95% interval 47%
 contraction and the national electric fleet 18% of its growth. In fixed-effects regressions the fleet–exposure
 interaction was no longer detected once an exposure-specific trend was admitted.
 
+## Getting the code
+
+The code is the folder `009within-city-no2-gradients` of the repository `2004lryan/papers`:
+
+```bash
+git clone https://github.com/2004lryan/papers.git
+cd papers/009within-city-no2-gradients
+```
+
+Paths in this README are relative to this folder.
+
 ## Repository structure
 
 ```
@@ -37,7 +48,7 @@ interaction was no longer detected once an exposure-specific trend was admitted.
 
 ## Scripts
 
-`code/01_export_utils.py` holds the shared paths (`data/`, `outputs/`, `logs/` under the repository root) and the
+`code/01_export_utils.py` holds the shared paths (`data/`, `outputs/`, `logs/` under this folder) and the
 workbook, figure and log helpers that every script loads.
 
 | Step | Script | What it does |
@@ -84,7 +95,7 @@ python code/fetch_datasets.py --list     # paths and checksums of the tables the
 python code/fetch_datasets.py --verify   # after placing the tables under data/ and outputs/
 ```
 
-Run every command from the repository root. The scripts find `data/`, `outputs/` and `logs/` from their own location,
+Run every command from this folder. The scripts find `data/`, `outputs/` and `logs/` from their own location,
 but the download caches of scripts 42, 45 and 66 (under `data/raw/`, not tracked) are relative to the working
 directory.
 
@@ -109,13 +120,16 @@ completeness, and script 58 stops when the station-years it rebuilds no longer r
 also reads the workbook of 48, and 58 reads those of 48, 55 and 57, so 57 runs before 58.
 
 **Rebuilding the cleaned tables.** The acquisition scripts rebuild the tables from the public sources in this order:
-42, 43, 44, 45, 29, 49, 32, 40, 37, 46 and 50. Script 44 is the road pilot, run on the first 12 stations
+42, 43, 44, 45, 29, 49, 32, 40, 37, 46 and 50; script 40 checks the 2023 city transcription that 37 reads and writes
+no table. Script 44 is the road pilot, run on the first 12 stations
 (`--limit 12`); it supplies only the column `加权路网密度_500m` of the station panel, and without it the panel has 57
 columns and its checksum differs from `data/DATA.md`. Some sources, such as the station register and OpenStreetMap,
 are live, so a rebuild will not in general reproduce the published checksums. Four inputs come from earlier-stage
 preprocessing that is not included here, and 32, 37 and 40 read the vehicle-stock package placed under
 `data/raw/公安部口径-新能源汽车保有量-2017_2023/` (the docstring of script 32 lists the package files the scripts
-use). The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
+use). The 2023 city values were transcribed from three table images in the package and checked by hand; the
+transcription, `2023各省市新能源汽车保有量（截图识别）.csv` in the same folder, is read by script 37 and checked against the
+provincial totals by script 40. The package is a third-party compilation of year-end new energy vehicle registrations on the Ministry of Public
 Security basis, downloaded on 2 September 2026 from a public source under the folder name
 `【2017-2023】新能源汽车保有量数据(各省市)`; no stable address is recorded for that download, and script 32 checks the
 package against the national totals the ministry publishes. It matches the compilation sold by Xingyuan Data
@@ -130,7 +144,8 @@ system `curl`, and 49 drives a locally installed Chrome, Chromium or Edge throug
 This repository contains no data. The cleaned tables are built from public sources (national monitoring releases,
 GHSL R2023A under CC BY 4.0, NASA POWER, the National Bureau of Statistics, and a third-party compilation of vehicle
 registration counts on the Ministry of Public Security basis) and are available from the corresponding author on
-reasonable request; the two vehicle stock tables are shared subject to the terms of the compilation they derive from.
+reasonable request; the two vehicle stock tables and the 2023 city transcription are shared subject to the terms of
+the compilation they derive from.
 The hourly files are a reformatted subset of the public hourly archive and are not redistributed. `data/DATA.md` gives
 the source, licence and SHA-256 of every table.
 
@@ -144,4 +159,4 @@ Code: MIT (see `LICENSE`). Each data source is used under its own terms (see `da
 
 ## Contact
 
-Yanping Song, syp@xjau.edu.cn, Xinjiang Agricultural University.
+Yanping Song, songyp@xjau.edu.cn, Xinjiang Agricultural University.
