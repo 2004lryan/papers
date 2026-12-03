@@ -150,7 +150,7 @@ PROCESS_CLAIMS: list[dict[str, Any]] = [
         "claim": "派生产物 + SHA-256 清单 + 全部代码已存入公开仓库并在文中链接",
         "where": "Data & Code Availability",
         "evidence": ROOT / "08github/data/SHA256-MANIFEST.tsv",
-        "check": "发布仓库内的清单在盘；仓库本身为 github.com/2004lryan/023arrhenius-recoverability。"
+        "check": "发布仓库内的清单在盘；发布位置为 github.com/2004lryan/papers 的 023arrhenius-recoverability/ 文件夹。"
                  "注：本文未采集新数据，派生产物为计算输出与仿真产物，故不另铸数据集 DOI",
     },
     {
