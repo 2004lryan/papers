@@ -10,7 +10,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/15_face_ablation_50reps.py --device auto --seeds 50
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/15_face_ablation_50reps.py --device auto --seeds 50
 
 输出文件:
     04outputs/15_face_ablation_50reps-图a.pdf / -fig-a.pdf  — 5 配置 K-Shot F1 曲线（Bootstrap 95% CI 带）

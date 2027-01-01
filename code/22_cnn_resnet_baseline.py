@@ -8,7 +8,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/22_cnn_resnet_baseline.py --device auto --epochs 60
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/22_cnn_resnet_baseline.py --device auto --epochs 60
 
 输出文件:
     04outputs/22_cnn_resnet_baseline-图a.pdf / -fig-a.pdf  — 三折 CNN/ResNet Macro-F1 点图

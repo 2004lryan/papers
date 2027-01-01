@@ -16,9 +16,9 @@
 
 运行方式:
     cd <project root>
-    python 02code/01preprocess.py              # 默认：校验冻结产物 + 生成数据集卡
-    python 02code/01preprocess.py --rebuild     # 从原始数据再生 processed/（覆盖，附差异报告）
-    python 02code/01preprocess.py --plot        # 生成预处理前后对比图 01preprocess-图a
+    python code/01preprocess.py              # 默认：校验冻结产物 + 生成数据集卡
+    python code/01preprocess.py --rebuild     # 从原始数据再生 processed/（覆盖，附差异报告）
+    python code/01preprocess.py --plot        # 生成预处理前后对比图 01preprocess-图a
 
 输出文件:
     04outputs/01preprocess-图a.pdf / -fig-a.pdf    — 预处理前后对比图（--plot 时生成）

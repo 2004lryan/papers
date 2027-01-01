@@ -20,9 +20,9 @@ R_ckpt 的对照读 64 号汇总（04outputs/64_leakage_controls.xlsx），只�
 
 运行方式:
     cd <项目根>
-    python 02code/77_generality_tables.py                 # 读正式汇总，写回生成块
-    python 02code/77_generality_tables.py --stage pilot   # 读 pilot 汇总（数值包 \\pend{}）
-    python 02code/77_generality_tables.py --check         # 只核对，生成块与结果文件不一致时退出码 1
+    python code/77_generality_tables.py                 # 读正式汇总，写回生成块
+    python code/77_generality_tables.py --stage pilot   # 读 pilot 汇总（数值包 \\pend{}）
+    python code/77_generality_tables.py --check         # 只核对，生成块与结果文件不一致时退出码 1
 
 输出文件:
     06doc/01manuscript/Elsevier_en.tex、Elsevier_zh.tex — 生成块 T2（表 2 表体）与 ME（数字宏）

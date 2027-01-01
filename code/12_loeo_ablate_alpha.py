@@ -8,7 +8,7 @@ C 全折 α=0（纯 K-Shot）。三配置视作"模型"，产出 LLH-GBID 三表
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/12_loeo_ablate_alpha.py --device auto --seeds 15
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/12_loeo_ablate_alpha.py --device auto --seeds 15
 
 输出文件:
     04outputs/12_loeo_ablate_alpha-图a.pdf / -fig-a.pdf  — 三配置 K-Shot F1 曲线

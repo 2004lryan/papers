@@ -33,15 +33,15 @@ B3 路线面板（--route_panel，只随 cnn 运行）:
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/74_multi_encoder_leakage.py --device auto --stage pilot --encoder mlp
+    KMP_DUPLICATE_LIB_OK=TRUE python code/74_multi_encoder_leakage.py --device auto --stage pilot --encoder mlp
     # Formal（CUDA，每次一个种子 × 一个编码器）:
-    python 02code/74_multi_encoder_leakage.py --device cuda --stage formal --seed 20060515 --encoder transformer \
+    python code/74_multi_encoder_leakage.py --device cuda --stage formal --seed 20060515 --encoder transformer \
         --data_root /tmp/016_ext
-    python 02code/74_multi_encoder_leakage.py --device cuda --stage formal --seed 20060515 --encoder cnn --route_panel \
+    python code/74_multi_encoder_leakage.py --device cuda --stage formal --seed 20060515 --encoder cnn --route_panel \
         --data_root /tmp/016_ext
     # 自检与汇总
-    python 02code/74_multi_encoder_leakage.py --selfcheck
-    python 02code/74_multi_encoder_leakage.py --aggregate
+    python code/74_multi_encoder_leakage.py --selfcheck
+    python code/74_multi_encoder_leakage.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/74_multi_encoder__<编码器>__seed<S>[__pilot].xlsx — 逐数据集逐留出域逐臂的宏 F1

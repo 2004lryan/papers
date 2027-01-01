@@ -69,12 +69,12 @@ A/B 划分（直接调用原函数、传同样的参数，与 64、74 号同一�
 运行方式:
     cd <项目根>
     # pilot：种子 2004，每格 10 个情节
-    python 02code/83_symmetric_exposure.py --stage pilot --data_root <公开数据集根目录> --n_jobs 8
+    python code/83_symmetric_exposure.py --stage pilot --data_root <公开数据集根目录> --n_jobs 8
     # formal：每个正式种子一次，每格 50 个情节（纯 CPU，不要求 CUDA）
-    python 02code/83_symmetric_exposure.py --stage formal --seed 20060515 \
+    python code/83_symmetric_exposure.py --stage formal --seed 20060515 \
         --data_root <公开数据集根目录> --n_jobs 21
     # 汇总：缺省读正式种子的表；加 --stage pilot 读预跑的表
-    python 02code/83_symmetric_exposure.py --aggregate
+    python code/83_symmetric_exposure.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/83_symmetric_exposure__seed<S>[__<范围>][__pilot].xlsx

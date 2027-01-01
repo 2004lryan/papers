@@ -73,13 +73,13 @@
 运行方式:
     cd <项目根>
     # 预跑：种子 2004，每格 10 个情节
-    OMP_NUM_THREADS=1 python 02code/82_chemometric_paths.py --stage pilot --seed 2004 --n_jobs 8 \
+    OMP_NUM_THREADS=1 python code/82_chemometric_paths.py --stage pilot --seed 2004 --n_jobs 8 \
         --data_root <公开数据集根目录>
     # 正式：每个正式种子一次，每格 50 个情节
-    OMP_NUM_THREADS=1 python 02code/82_chemometric_paths.py --stage formal --seed 20060515 --n_jobs 8 \
+    OMP_NUM_THREADS=1 python code/82_chemometric_paths.py --stage formal --seed 20060515 --n_jobs 8 \
         --data_root <公开数据集根目录>
     # 汇总：缺省读正式种子的表；加 --stage pilot 读预跑的表
-    python 02code/82_chemometric_paths.py --aggregate
+    python code/82_chemometric_paths.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/82_chemometric_paths__seed<S>[__pilot].xlsx — 逐种子表

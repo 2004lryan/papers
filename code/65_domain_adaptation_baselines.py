@@ -28,7 +28,7 @@
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/65_domain_adaptation_baselines.py --workers 6
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/65_domain_adaptation_baselines.py --workers 6
 
 输出文件:
     04outputs/65_domain_adaptation_baselines.xlsx      — 原始结果 / 自校验 / 折级均值 / 三折均值 / 跨种子SD / 配对检验

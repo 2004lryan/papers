@@ -23,7 +23,7 @@ cluster bootstrap（2 000 次，折为聚类单位）、Nadeau-Bengio 方差修�
 运行方式:
     cd <project root>
     KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 \
-        python 02code/42_ensemble_kshot.py --seed 20060515 --seeds 50 --stage pilot
+        python code/42_ensemble_kshot.py --seed 20060515 --seeds 50 --stage pilot
 
 输出文件:
     04outputs/42_ensemble_kshot.xlsx    — 面板原始结果 / 自校验表 / 折级均值 / 配对检验 / 权重诊断

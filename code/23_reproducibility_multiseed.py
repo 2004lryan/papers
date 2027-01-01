@@ -7,8 +7,8 @@
 
 运行方式:
     cd <project root>
-    # smoke:  python 02code/23_reproducibility_multiseed.py --n_enc 2 --episodes 60 --eval_seeds 3 --k_list 1,5,20
-    # formal: python 02code/23_reproducibility_multiseed.py --stage formal --n_enc 5 --episodes 2000 --eval_seeds 50
+    # smoke:  python code/23_reproducibility_multiseed.py --n_enc 2 --episodes 60 --eval_seeds 3 --k_list 1,5,20
+    # formal: python code/23_reproducibility_multiseed.py --stage formal --n_enc 5 --episodes 2000 --eval_seeds 50
 
 输出文件:
     04outputs/23_reproducibility_multiseed-图a.pdf / -fig-a.pdf  — K=5 编码器层方差散点

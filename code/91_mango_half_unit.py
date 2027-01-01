@@ -99,12 +99,12 @@
 运行方式:
     cd <项目根>
     # 预跑（种子 2004；元训练 200 情节、每格 10 个评估情节，结果文件名带 __pilot）
-    python 02code/91_mango_half_unit.py --device cuda --stage pilot --seed 2004 --data_root <公开数据根目录>
+    python code/91_mango_half_unit.py --device cuda --stage pilot --seed 2004 --data_root <公开数据根目录>
     # Formal（CUDA；每次一个种子；--encoders 缺省为全部六族，也可以只给一族以便并行）
-    python 02code/91_mango_half_unit.py --device cuda --stage formal --seed 20060515 \
+    python code/91_mango_half_unit.py --device cuda --stage formal --seed 20060515 \
         --encoders transformer --data_root <公开数据根目录>
     # 汇总（缺省汇总正式结果；加 --stage pilot 则汇总预跑结果，另存一份）
-    python 02code/91_mango_half_unit.py --aggregate
+    python code/91_mango_half_unit.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/91_mango_half_unit__<编码器>__seed<S>[__pilot].xlsx

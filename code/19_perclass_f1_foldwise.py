@@ -7,7 +7,7 @@ F1/Recall 表，供论文 per-class 声明使用。单模型（ProtoNet）评估
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/19_perclass_f1_foldwise.py --device auto --seeds 50
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/19_perclass_f1_foldwise.py --device auto --seeds 50
 
 输出文件:
     04outputs/19_perclass_f1_foldwise-图a.pdf / -fig-a.pdf  — 三折各产地 Recall 热力图（K×产地）

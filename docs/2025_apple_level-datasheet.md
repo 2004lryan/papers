@@ -1,7 +1,7 @@
 # 数据集卡：2025_apple_level.csv
 
 ## 数据来源与许可
-同 all_9elements（XJAU 受限获取）。2025 苹果级（5 面位均值）聚合。
+同 all_9elements（XJAU 自采，如有需要可联系通讯作者）。2025 苹果级（5 面位均值）聚合。
 
 ## 完整性校验
 - SHA-256: 27d927ef4dfb8d467f5e465e9bba879d8d55e62d330debfe0d7e93048bbd482c

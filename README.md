@@ -1,102 +1,133 @@
-# Evaluation leakage through learnt components in cross-domain Vis-NIR classification — evaluation code
+# Test-set tuning and sample reuse in cross-domain spectroscopic classification — evaluation code
 
-Evaluation code, data cards and checksums for the manuscript
+Evaluation code, checking tool, data preparation scripts and result tables for the manuscript
 
-**"Evaluation leakage through learnt components in cross-domain Vis-NIR classification: apple origin
-and five public data sets"**.
+**"Test-set tuning and sample reuse inflate scores in cross-domain spectroscopic classification: An evaluation on 15 public datasets"**.
 
 ## What the paper does
 
-Cross-domain evaluation of a spectral classifier can leak through any learnt component that has seen
-the held-out domain: an encoder trained once on all data, or a checkpoint or hyperparameters selected
-on held-out spectra. The paper measures this leak on Vis-NIR transmission spectra of 1,301 apples of
-three vendor-declared origins, acquired in 2018 and 2019 on one instrument, and on five public
-datasets split by instrument (maize, tablets), harvest season (mango, kiwifruit) or spatial quadrant
-(Indian Pines): 18 held-out domains in six datasets. Apple origin labels are vendor declarations
-collected at purchase, so the apple task is discrimination of *declared* origin. A three-year apple
-design that adds hyperspectral reflectance images of 2025, and with them a change of instrument, is
-reported in the Supplementary Material.
+Spectral models are applied to new years, instruments and sources. A cross-domain score depends on
+which samples each component of the model has seen. The paper separates three quantities, each a
+difference in macro-F1 on a held-out domain that is split at random into two exchanged halves:
 
-Three results, each reproduced by scripts in this repository:
+| Quantity | Meaning | Main result (15 datasets, 95% interval) |
+|---|---|---|
+| `V` | inflation from choosing preprocessing and hyperparameters by the scores of the evaluated samples | 0.060 (0.042–0.078) for PLS-DA with 64 candidates |
+| `U` | inflation from training the encoder on the evaluated samples with their labels | 0.178 (0.066–0.291) for an untuned CNN; median 0.070 |
+| `G` | gain on unseen samples from seeing other samples of the domain | 0.099 (0.047–0.151) for the CNN |
 
-1. **An exposed encoder inflates cross-domain results.** Prototypical networks with six encoder
-   families (CNN, MLP, ResNet and Transformer, a supervised PLS projection and an unsupervised PCA
-   projection) were trained under arms that differ only in which held-out data enter training
-   (`64_leakage_controls.py` on the apple data, `74_multi_encoder_leakage.py` on the public
-   datasets). Admitting the labelled held-out domain raised macro-F1 at five reference samples per
-   class by 0.121, 0.114, 0.096 and 0.051 for the four deep families (mixed-effects means over the 18
-   held-out domains, `75_leakage_generality_summary.py`); the change was 0.009 for the PLS projection
-   and −0.001 for PCA. On the apple data the exposed CNN reached 0.94 in both folds, against 0.65 and
-   0.69 for the source-only encoder; choosing only the checkpoint of the source-only encoder on the
-   held-out year added 0.028 (0.005 in the three-year design). Leaving out maize and tablets, whose
-   domains share physical samples, or Indian Pines, the only image data set, kept the inflation of the
-   deep families, except that without Indian Pines the ResNet interval includes zero.
-2. **Correct held-out labels carry the inflation.** Permuting the held-out labels removed the gain,
-   and held-out samples other than the evaluated ones produced most of it.
-3. **Exposure changes which method is chosen.** Selecting the latent-variable count of partial least
-   squares discriminant analysis on the held-out year raised its macro-F1 by 0.055 at five fruits per
-   origin (`76_target_tuning_leakage.py`), and by 0.018 on average over the 18 held-out domains.
-   Together with the exposed encoder, exposure changed the first-ranked method in 20 of 69
-   domain-by-K cells, each time to the prototypical network with the exposed encoder (`72_kscan_arms.py`,
-   `74_multi_encoder_leakage.py --route_panel` and `76_target_tuning_leakage.py`, summarised by
-   `75_leakage_generality_summary.py`).
+The 15 public datasets (near-infrared, mid-infrared and Raman; 47 held-out domains) are listed in
+`data/DATA.md`. Six datasets of an earlier analysis, one of them the authors' apple spectra, are
+reported separately in Section S9 of the Supplementary Material.
 
-## Scripts by manuscript item
+## Checking tool
 
-| Manuscript item | Script(s) in `code/` |
+`code/exposure_audit.py` estimates `U` and `G` and their intervals from per-sample correctness and
+gives a verdict against a margin of 0.02. It needs only NumPy, pandas and SciPy and can be used on its
+own; `code/tests/test_exposure_audit.py` shows how it is called. It does not estimate `V`.
+
+## Scripts and result tables by manuscript item
+
+Scripts are in `code/`. Result tables are the workbooks in `04outputs/` with the same number.
+
+| Manuscript item | Script | Result table |
+|---|---|---|
+| Data preparation, sample counts and duplicate checks (Section 2.1, Table 1, Section S1) | `107_new_dataset_inventory.py` | `107_…xlsx` |
+| `U` and `G` of the CNN, equal-number replacement runs (Sections 2.2, 2.3, 3.2 and 3.3, Fig. 3a, Table 2, Table S3) | `108_reuse_main_test.py` | `108_…xlsx` |
+| Five other encoders (Section 3.2, Fig. 3, Tables S6 and S7) | `115_encoder_families.py` | `115_…xlsx` |
+| Training passes and sample number (Section S3.3, Table S5) | `110_inflation_source.py` | `110_…xlsx` |
+| `V` of PLS-DA and SVM (Sections 2.4 and 3.4, Fig. 4, Tables S8 and S9) | `114_test_selection.py` | `114_…xlsx` |
+| Method comparison with equal and unequal exposure (Sections 2.5 and 3.6, Fig. 5, Table 4, Tables S10 and S11) | `109_rank_flip_baselines.py` | `109_…xlsx` |
+| Comparison after tuning the CNN (Section S6.2, Table S12) | `112_tuned_encoder_recheck.py` | `112_…xlsx` |
+| Simulated tests of the checking tool (Sections 2.6 and S7, Table S13) | `106_exposure_audit_simulation.py` | `106_…xlsx` |
+| Verdicts of the checking tool on the 15 datasets (Table S14) | `118_tool_on_datasets.py` | `118_…xlsx` |
+| Equal-number replacement, multiplicity correction, pooling with the earlier datasets (Tables S4 and S20) | `113_swap_and_pooled.py` | `113_…xlsx` |
+| Literature count (Sections 2.7 and 3.5, Table 3, Table S15) | `111_exposure_survey_counts.py` | see below |
+| Earlier datasets: gain and inflation (Section S9.2, Tables S17 and S18) | `100_half_reuse_apple.py`, `101_exposure_dose_public.py`, `102_reuse_replicate.py`, `91_mango_half_unit.py` | `formal_seeds/100_retrain/100_…xlsx`, `101_…xlsx`, `102_…xlsx`, `91_…xlsx` |
+| Earlier datasets: discriminative bands (Section S9.3, Table S19) | `103_band_permutation_public.py` | `103_…xlsx` |
+| Within-year split and cross-year test for apple (Section S9.5) | `81_within_year_split.py` with `--recon --recon_bin 4 --tag bin512` | `81_…__bin512.xlsx` |
+| Number macros and table bodies; English terms | `116_manuscript_numbers.py`, `119_english_terms.py`, `104_exposure_tables.py` | — |
+| Figures | `117_manuscript_figures.py`, `105_exposure_figures.py` | — |
+
+The judgments of individual papers in the literature count are still being verified by the authors
+against the original articles; the input table and workbook of script 111 will be added after that.
+
+**Language.** Code comments, worksheet names, column names and dataset keys are in Chinese.
+`code/119_english_terms.py` maps the terms used in the tables to the English of the manuscript. The
+dataset keys are
+
+谷物 (wheat grain), 手持土壤 (handheld soil), 土壤中红外 (MIR soil), 瑞士土壤 (Swiss soil), 奥地利土壤 (Austrian soil),
+巴西土壤 (Brazilian soil), 鸡胸肉 (chicken breast), 肉鸡部位 (broiler parts), 牛肉饼 (beef patties),
+奶样 (milk), 小麦毒素 (wheat toxin), 木薯 (cassava), 松树 (pine needles), 汽油 (gasoline), 尿样 (urine).
+
+Numbers such as “计划 9.20” in the comments refer to sections of the authors' analysis plan, in which
+the rules were written down before each experiment.
+
+## Running the analyses
+
+1. Download the datasets (`data/DATA.md`) and run
+   `python code/107_new_dataset_inventory.py --data_root <dir> --out_npz 04outputs/formal_seeds/107_new_datasets.npz`.
+   The folder names expected under `<dir>` are in the docstring of the script.
+2. Run scripts 108, 109, 110, 112, 114 and 115 with `--npz` pointing to that file, then once more with
+   `--aggregate`. Scripts 108, 110, 112 and the neural networks of 115 need a GPU.
+3. Run scripts 113 and 118, which only read stored results.
+
+Scripts 113 and 118 and the `--aggregate` steps need the per-seed files written in step 2, which are not
+in this repository because of their size; the workbooks contain the scores per held-out domain and seed.
+`116_manuscript_numbers.py` writes into the LaTeX sources of the manuscript, which are not included.
+
+## Scripts of the earlier six-dataset analysis
+
+The scripts below belong to an earlier analysis of apple spectra and five public datasets. Several are
+imported by the scripts above (`20`, `42`, `44`, `64`, `67`, `68`, `71`, `74`, `75`, `76`, `83`, `90`, `91`).
+`98_rank_and_bounds.py` counts the ranks of the methods over two runs of that analysis.
+
+| Analysis | Script(s) in `code/` |
 |---|---|
-| Preprocessing: crop to 590–1,001 nm, second-order Savitzky–Golay (15 points) on each instrument's native grid, cubic spline onto 229 bands (591–1,001 nm), SNV (Section 2.4) | `01preprocess.py` |
-| Encoder arms on the apple designs, the checkpoint-only arm included (Sections 2.6, 2.7, 3.2 and 3.3, Table 1; seed-level detail with quality-control and smoothing variants, Section S6.3, Table S11; three-year design, Section S7.1, Table S15, Fig. S2) | `64_leakage_controls.py` (with `protonet.py`, `encoders.py`, `44_budget_matched_control.py`) |
-| Encoder families and route panel on the public datasets (Sections 2.5, 2.7, 2.8, 3.2 and 3.4) | `74_multi_encoder_leakage.py` (with `encoders.py`, `crossdataset_lib.py`, `fetch_datasets.py`) |
-| Mixed-effects means, cluster bootstrap, sign tests, the two sensitivity analyses and changes of the first-ranked method (Sections 2.9 and 3.2–3.4, Table 2, Fig. 3, Tables S16–S18) | `75_leakage_generality_summary.py` |
-| Hyperparameters selected on the held-out year (Sections 2.8 and 3.4, Section S8.3, Table S19) | `76_target_tuning_leakage.py` (grids of `71_source_only_tuning.py`) |
-| Method comparison across support-set sizes (Section 3.4, Fig. 4; three-year design, Sections S6.1 and S7.2, Table S9, Fig. S3) | `72_kscan_arms.py`, `71_source_only_tuning.py`, `65_domain_adaptation_baselines.py`, `22_cnn_resnet_baseline.py`, `42_ensemble_kshot.py` |
-| Source-year hyperparameter selection and grid-edge check (Section S6.6, Table S14) | `71_source_only_tuning.py`, `73_grid_edge_check.py` |
-| Quality control and smoothing in spectral space (Section 3.1, Section S6.2, Table S10) | `66_sg_window_sensitivity.py` |
-| Nine-route panel at fixed settings (Section S5.6, Table S6) | `20_unified_singleface_kshot.py` |
-| Labelled and unlabelled exposure on the public datasets: supervised, masked and contrastive self-supervised (Section S1.6, Table S1) | `24_crossdataset_leakage.py`, `25_mixed_effects_leakage.py`, `31_leakage_decomposition.py`, `35_stronger_ssl_control.py`, `foundation_lib.py` |
-| Diagnostics of the sufficient conditions on real embeddings (Section S1.5) | `28_g2_theory_diagnostic.py`, `29_g2_theory_validation.py` |
-| Bundled comparison of shared and fold-restricted encoders (Section S6.4, Table S12) | `05_meta_train.py`, `10_loeo_year_foldwise.py`, `23_reproducibility_multiseed.py`, `06_loeo_kshot.py`, `12_loeo_ablate_alpha.py` |
-| Budget-matched control (Sections S2.8 and S5.7, Table S7) | `44_budget_matched_control.py` |
-| Source-centroid fusion, fusion-weight scan, facet averaging (Section S3, Fig. S1) | `12_loeo_ablate_alpha.py`, `17_alpha_sensitivity.py`, `15_face_ablation_50reps.py` |
-| Negative controls (Section S2.7) | `24negctrl.py` |
-| Label-noise curves and confident learning (Section S4) | `40_label_noise_robustness.py`, `41_confident_learning_audit.py` |
-| Within-year band attribution (Section 3.5, Section S6.5, Table S13) | `70_band_attribution.py` |
-| Random split within a year against the cross-year design, with a rebuild of the published pipeline (Section 3.6, Section S9.1, Table S20) | `81_within_year_split.py` |
-| Scaling, wavelength selection and reuse of the selection score (Section 3.4, Section S9.2, Table S21) | `82_chemometric_paths.py` |
-| Pooled baselines with labelled held-out samples in the training set (Section 3.4, Section S9.3, Table S22) | `83_symmetric_exposure.py` (iteration cap of the pooled support vector machine: `93_svm_cap_sensitivity.py`) |
-| Checkpoint and encoder hyperparameters selected on the held-out domain (Sections 3.2 and 3.4, Section S9.4, Table S23) | `85_checkpoint_paired.py`, `86_encoder_hparam_exposure.py` |
-| Exposure contrast against the number of reference samples (Section 3.6, Section S9.5, Table S24) | `87_kcurve_occlusion.py` |
-| Band occlusion of the source-only and exposed encoders (Section 3.5, Section S9.6, Table S25) | `87_kcurve_occlusion.py` |
-| Supervised training of the encoder and unlabelled exposure on apple and kiwifruit (Sections 3.2 and 3.3, Section S9.7, Table S26) | `88_supervised_unlabelled.py` |
-| Robustness of the inference across data sets and seeds (Section 3.2, Section S9.8, Table S27) | `84_inference_robustness.py` |
-| Repeated half splits and the unit of the half split (Section 3.3, Section S9.9, Tables S28 and S29) | `89_repeated_half_split.py`, `91_mango_half_unit.py` (counts of the mango table: `94_mango_data_facts.py`) |
-| A second origin task: growing region of mango (Section 3.6, Section S9.10, Table S30) | `90_mango_region_task.py` (counts of the mango table: `94_mango_data_facts.py`) |
+| Preprocessing: crop to 590–1,001 nm, second-order Savitzky–Golay (15 points) on each instrument's native grid, cubic spline onto 229 bands (591–1,001 nm), SNV | `01preprocess.py` |
+| Encoder arms on the apple designs, the checkpoint-only arm included | `64_leakage_controls.py` (with `protonet.py`, `encoders.py`, `44_budget_matched_control.py`) |
+| Encoder families and route panel on the public datasets | `74_multi_encoder_leakage.py` (with `encoders.py`, `crossdataset_lib.py`, `fetch_datasets.py`) |
+| Mixed-effects means, cluster bootstrap, sign tests, the two sensitivity analyses and changes of the first-ranked method | `75_leakage_generality_summary.py` |
+| Hyperparameters selected on the held-out year | `76_target_tuning_leakage.py` (grids of `71_source_only_tuning.py`) |
+| Method comparison across support-set sizes | `72_kscan_arms.py`, `71_source_only_tuning.py`, `65_domain_adaptation_baselines.py`, `22_cnn_resnet_baseline.py`, `42_ensemble_kshot.py` |
+| Source-year hyperparameter selection and grid-edge check | `71_source_only_tuning.py`, `73_grid_edge_check.py` |
+| Quality control and smoothing in spectral space | `66_sg_window_sensitivity.py` |
+| Nine-route panel at fixed settings | `20_unified_singleface_kshot.py` |
+| Labelled and unlabelled exposure on the public datasets: supervised, masked and contrastive self-supervised | `24_crossdataset_leakage.py`, `25_mixed_effects_leakage.py`, `31_leakage_decomposition.py`, `35_stronger_ssl_control.py`, `foundation_lib.py` |
+| Diagnostics of the sufficient conditions on real embeddings | `28_g2_theory_diagnostic.py`, `29_g2_theory_validation.py` |
+| Bundled comparison of shared and fold-restricted encoders | `05_meta_train.py`, `10_loeo_year_foldwise.py`, `23_reproducibility_multiseed.py`, `06_loeo_kshot.py`, `12_loeo_ablate_alpha.py` |
+| Budget-matched control | `44_budget_matched_control.py` |
+| Source-centroid fusion, fusion-weight scan, facet averaging | `12_loeo_ablate_alpha.py`, `17_alpha_sensitivity.py`, `15_face_ablation_50reps.py` |
+| Negative controls | `24negctrl.py` |
+| Label-noise curves and confident learning | `40_label_noise_robustness.py`, `41_confident_learning_audit.py` |
+| Within-year band attribution | `70_band_attribution.py` |
+| Random split within a year against the cross-year design, with a rebuild of the published pipeline | `81_within_year_split.py` |
+| Scaling, wavelength selection and reuse of the selection score | `82_chemometric_paths.py` |
+| Pooled baselines with labelled held-out samples in the training set | `83_symmetric_exposure.py` (iteration cap of the pooled support vector machine: `93_svm_cap_sensitivity.py`) |
+| Checkpoint and encoder hyperparameters selected on the held-out domain | `85_checkpoint_paired.py`, `86_encoder_hparam_exposure.py` |
+| Exposure contrast against the number of reference samples | `87_kcurve_occlusion.py` |
+| Band occlusion of the source-only and exposed encoders | `87_kcurve_occlusion.py` |
+| Supervised training of the encoder and unlabelled exposure on apple and kiwifruit | `88_supervised_unlabelled.py` |
+| Robustness of the inference across data sets and seeds | `84_inference_robustness.py` |
+| Repeated half splits and the unit of the half split | `89_repeated_half_split.py`, `91_mango_half_unit.py` (counts of the mango table: `94_mango_data_facts.py`) |
+| A second origin task: growing region of mango | `90_mango_region_task.py` (counts of the mango table: `94_mango_data_facts.py`) |
 | Per-class recalls, calibration, facet and anchor permutations, SNV idempotence | `19_perclass_f1_foldwise.py`, `26calibration.py`, `39_face_instrument_confound.py`, `43_snv_idempotency_audit.py` |
 | Aggregation of the five-seed formal runs | `28aggregate_multiseed.py` |
-| Figures of the main text and Figs. S1–S3 | `67saa_figures.py` |
-| Supplementary tables and the number macros printed in the manuscript | `68si_tables.py`, `77_generality_tables.py`, `92_sx_tables.py` |
+| Figures of the earlier analysis; plotting helpers used by `117_manuscript_figures.py` | `67saa_figures.py` |
+| Tables and number macros of the earlier analysis; helpers used by `116_manuscript_numbers.py` | `68si_tables.py`, `77_generality_tables.py`, `92_sx_tables.py` |
 
 Shared modules: `protonet.py` (CNN encoder and prototypical network), `encoders.py` (the six encoder
-families), `export_utils.py` (paths,
-seeds, statistics, result export), `crossdataset_lib.py` and `foundation_lib.py` (public-dataset
-experiments). Tests are in `code/tests/`.
-
-`68si_tables.py` and `77_generality_tables.py` write table bodies and number macros into the LaTeX
-sources of the manuscript, which are not part of this repository; they check the qualitative
-statements of the manuscript against the per-seed results and stop if one does not hold.
-`92_sx_tables.py` does the same for Tables S20–S30 and the numbers of the Section S9 analyses, from the
-summary workbooks of scripts 81–91 and 93. `67saa_figures.py` runs a
-panel-alignment check from an external figure-QA toolkit (`audit_panel_alignment.py`, not
-redistributed here); put that module on `PYTHONPATH` before running the script.
+families), `export_utils.py` (paths, seeds, statistics, result export), `crossdataset_lib.py` and
+`foundation_lib.py` (public-dataset experiments). Tests are in `code/tests/`. The figure scripts run a
+panel-alignment check from an external figure-QA toolkit (`audit_panel_alignment.py`, not redistributed
+here); put that module on `PYTHONPATH` before running them.
 
 ## Data availability
 
-The apple spectra are **restricted-access** (internal data of Xinjiang Agricultural University) and
-are **not** in this repository; they are described by the data cards in `docs/`, with SHA-256
-checksums of every raw archive, and are available from the corresponding author on reasonable
-request. The five public datasets are downloadable from their official sources (`data/DATA.md`,
-`code/fetch_datasets.py --list`).
+All 15 public datasets and the five public datasets of the earlier analysis are available from their
+original repositories; records, licenses and checksums are in `data/DATA.md`. No spectra are redistributed
+here. The apple spectra were acquired by the authors and are available from the corresponding author on
+request; the data cards in `docs/` describe them, with SHA-256 checksums.
 
 ## Getting the code
 
@@ -110,9 +141,8 @@ cd papers/016apple-nir-crossyear
 
 ## Environment
 
-Python 3.13; `pip install -r requirements.txt` (versions of the reported runs). Encoders were
-trained on one NVIDIA RTX 4090 (CUDA) with five fixed seeds (19810915, 20041210, 20060515, 2023,
-2024); the spectral-space routes are scikit-learn implementations run on CPU with the same seeds.
+Python 3.13; `pip install -r requirements.txt`. Results are means over five fixed seeds (19810915,
+20041210, 20060515, 2023, 2024).
 
 ## License
 

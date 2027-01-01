@@ -63,13 +63,13 @@
 运行方式:
     cd <项目根>
     # pilot（缺省种子 2004；可在非 CUDA 设备上跑，只检查流程）
-    python 02code/89_repeated_half_split.py --device auto --stage pilot
+    python code/89_repeated_half_split.py --device auto --stage pilot
     # formal（强制 CUDA，每次一个种子；四个族也可用 --encoders 拆成多个进程）
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/89_repeated_half_split.py \
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/89_repeated_half_split.py \
         --device cuda --stage formal --seed 20060515
     # 中断后续跑：加 --reuse_ckpt，本脚本此前落盘且核对通过的 89_* 权重直接载入，不重训
     # 汇总（五个正式种子都有之后；加 --stage pilot 只读 pilot 结果，汇总表名加 __pilot）
-    python 02code/89_repeated_half_split.py --aggregate
+    python code/89_repeated_half_split.py --aggregate
 
 输入:
     03data/processed/all_9elements.csv 与同目录的数据卡（经 64 号 load_data 读入并核对 SHA-256）

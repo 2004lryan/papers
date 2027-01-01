@@ -3,7 +3,7 @@ precommit_check.py: 一键代码质量自检（ruff + mypy --strict + pytest）�
 
 运行方式:
     cd <project root>
-    python 02code/precommit_check.py
+    python code/precommit_check.py
 
 说明:
     仅对已完成规范迁移、纳入门控的文件集执行；随脚本迁移推进，

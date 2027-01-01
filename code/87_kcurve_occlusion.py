@@ -69,15 +69,15 @@ S9.6 波段遮蔽:
 运行方式:
     cd <项目根>
     # pilot（缺省种子 2004；训练情节与评估情节数为正式的 1/5，不要求 CUDA）
-    python 02code/87_kcurve_occlusion.py --device auto --stage pilot --scope all --encoders cnn,pls \
+    python code/87_kcurve_occlusion.py --device auto --stage pilot --scope all --encoders cnn,pls \
         --data_root <公开数据集根目录>
     # formal（CUDA；一次一个种子，可按范围与编码器族拆成并行任务）
-    python 02code/87_kcurve_occlusion.py --device cuda --stage formal --seed 20060515 --scope apple \
+    python code/87_kcurve_occlusion.py --device cuda --stage formal --seed 20060515 --scope apple \
         --encoders cnn
-    python 02code/87_kcurve_occlusion.py --device cuda --stage formal --seed 20060515 --scope public \
+    python code/87_kcurve_occlusion.py --device cuda --stage formal --seed 20060515 --scope public \
         --encoders transformer --data_root <公开数据集根目录>
     # 汇总与自检（缺省读正式结果；加 --stage pilot 读 pilot 结果）
-    python 02code/87_kcurve_occlusion.py --aggregate
+    python code/87_kcurve_occlusion.py --aggregate
     --designs / --datasets / --k_list / --block / --occl_datasets / --skip_occlusion 取非缺省值时须同时给
     --tag <标签>：结果写进带标签的文件，不与缺省设置的结果互相覆盖
 

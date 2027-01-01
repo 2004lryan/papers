@@ -35,9 +35,9 @@
     cd <project root>
     # 扫描（可分片并行、可断点续跑，每次自限时长）
     for i in 0 1 2 3 4; do KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 \
-        python 02code/40_label_noise_robustness.py --phase sweep --shard $i --nshards 5 --max_seconds 480 & done; wait
+        python code/40_label_noise_robustness.py --phase sweep --shard $i --nshards 5 --max_seconds 480 & done; wait
     # 汇总出表出图
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/40_label_noise_robustness.py --phase aggregate
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/40_label_noise_robustness.py --phase aggregate
 
 输出文件:
     04outputs/40_label_noise_robustness-图a.pdf / -fig-a.pdf  — 宏F1~ε（两翻转口径×三折+合并）

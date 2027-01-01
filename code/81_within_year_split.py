@@ -73,10 +73,10 @@
 
 运行方式:
     cd <项目根>
-    OMP_NUM_THREADS=1 python 02code/81_within_year_split.py --stage pilot --n_jobs 8 --recon     # 预跑
-    OMP_NUM_THREADS=1 python 02code/81_within_year_split.py --stage formal --n_jobs 32 --recon   # 正式
+    OMP_NUM_THREADS=1 python code/81_within_year_split.py --stage pilot --n_jobs 8 --recon     # 预跑
+    OMP_NUM_THREADS=1 python code/81_within_year_split.py --stage formal --n_jobs 32 --recon   # 正式
     # 只改重建臂的某项设置重跑（不带 --tag 的正式工作簿只留给缺省协议）:
-    OMP_NUM_THREADS=1 python 02code/81_within_year_split.py --stage formal --arms none --recon \
+    OMP_NUM_THREADS=1 python code/81_within_year_split.py --stage formal --arms none --recon \
         --recon_alpha 0.1 --tag alpha01
 
 输入文件:

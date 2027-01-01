@@ -11,7 +11,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/29_g2_theory_validation.py --device auto
+    KMP_DUPLICATE_LIB_OK=TRUE python code/29_g2_theory_validation.py --device auto
 
 输出文件:
     04outputs/29_g2_theory_validation.xlsx  — 逐折条件-Δ表 + 正式检验 + 真实有限K表

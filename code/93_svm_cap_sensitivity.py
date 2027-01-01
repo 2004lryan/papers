@@ -28,7 +28,7 @@
 
 运行方式:
     cd <项目根>
-    python 02code/93_svm_cap_sensitivity.py [--seed 20060515] [--cap 10000000]
+    python code/93_svm_cap_sensitivity.py [--seed 20060515] [--cap 10000000]
 """
 
 from __future__ import annotations

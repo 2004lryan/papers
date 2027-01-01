@@ -15,7 +15,7 @@
 
 运行方式:
     cd <project root>
-    python 02code/28aggregate_multiseed.py
+    python code/28aggregate_multiseed.py
 
 输出文件:
     04outputs/28aggregate_multiseed.xlsx  — 各核心指标的多种子聚合表

@@ -25,7 +25,7 @@
 
 运行方式（本机，纯 CPU）:
     cd <项目根>
-    PYTHONPATH=<figure QA helpers> python 02code/67saa_figures.py
+    PYTHONPATH=<figure QA helpers> python code/67saa_figures.py
 
 输出文件:
     04outputs/67saa_figures-fig-{a..g}.pdf / -图{a..g}.pdf           — 图 1–4 与图 S1–S3 英文 / 中文

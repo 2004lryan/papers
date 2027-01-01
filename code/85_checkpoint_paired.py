@@ -90,15 +90,15 @@
 运行方式（从项目根运行；一次一个种子；按范围与编码器分文件，可并行）:
     cd <项目根>
     # pilot：情节预算与评估重采样次数各取正式值的 1/5（苹果 400、公开数据集 200 情节，评估 10 次）
-    python 02code/85_checkpoint_paired.py --device cuda --stage pilot --seed 2004 --selfcheck \
+    python code/85_checkpoint_paired.py --device cuda --stage pilot --seed 2004 --selfcheck \
         --data_root <公开数据集根目录>
     # formal（要求 CUDA）
-    python 02code/85_checkpoint_paired.py --device cuda --stage formal --seed 20060515 \
+    python code/85_checkpoint_paired.py --device cuda --stage formal --seed 20060515 \
         --scope public --encoders transformer --data_root <公开数据集根目录>
-    python 02code/85_checkpoint_paired.py --device cuda --stage formal --seed 20060515 \
+    python code/85_checkpoint_paired.py --device cuda --stage formal --seed 20060515 \
         --scope apple --encoders cnn
     # 汇总（缺省读正式结果；加 --stage pilot 读 pilot 结果）
-    python 02code/85_checkpoint_paired.py --aggregate
+    python code/85_checkpoint_paired.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/85_checkpoint_paired__<范围>__<编码器>__seed<S>[__pilot].xlsx

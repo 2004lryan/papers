@@ -61,15 +61,15 @@
 运行方式:
     cd <项目根>
     # pilot（种子 2004；梯度步数、预训练轮数与评估情节数约为正式的 1/5）
-    python 02code/88_supervised_unlabelled.py --part sup --stage pilot --device auto --data_root <公开数据根目录>
-    python 02code/88_supervised_unlabelled.py --part unlab --stage pilot --device auto --data_root <公开数据根目录>
-    python 02code/88_supervised_unlabelled.py --aggregate --stage pilot
+    python code/88_supervised_unlabelled.py --part sup --stage pilot --device auto --data_root <公开数据根目录>
+    python code/88_supervised_unlabelled.py --part unlab --stage pilot --device auto --data_root <公开数据根目录>
+    python code/88_supervised_unlabelled.py --aggregate --stage pilot
     # formal（CUDA，每次一个种子；--scope、--encoders、--designs、--datasets 可把一个种子拆成几个进程）
-    python 02code/88_supervised_unlabelled.py --part sup --stage formal --device cuda --seed 20060515 \
+    python code/88_supervised_unlabelled.py --part sup --stage formal --device cuda --seed 20060515 \
         --data_root <公开数据根目录>
-    python 02code/88_supervised_unlabelled.py --part unlab --stage formal --device cuda --seed 20060515 \
+    python code/88_supervised_unlabelled.py --part unlab --stage formal --device cuda --seed 20060515 \
         --data_root <公开数据根目录>
-    python 02code/88_supervised_unlabelled.py --aggregate
+    python code/88_supervised_unlabelled.py --aggregate
 
 输入:
     03data/processed/all_9elements.csv（经 64 号 load_data 读入并核对 SHA-256）；--data_root 下的公开数据集；

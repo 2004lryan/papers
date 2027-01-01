@@ -59,15 +59,15 @@
 运行方式（从项目根运行；一次一个种子；按范围与编码器分文件，可并行）:
     cd <项目根>
     # pilot：情节预算与评估重采样次数各取正式值的 1/5
-    python 02code/86_encoder_hparam_exposure.py --device cuda --stage pilot --seed 2004 \
+    python code/86_encoder_hparam_exposure.py --device cuda --stage pilot --seed 2004 \
         --data_root <公开数据集根目录>
     # formal（要求 CUDA）
-    python 02code/86_encoder_hparam_exposure.py --device cuda --stage formal --seed 20060515 \
+    python code/86_encoder_hparam_exposure.py --device cuda --stage formal --seed 20060515 \
         --scope public --encoders resnet --data_root <公开数据集根目录>
-    python 02code/86_encoder_hparam_exposure.py --device cuda --stage formal --seed 20060515 \
+    python code/86_encoder_hparam_exposure.py --device cuda --stage formal --seed 20060515 \
         --scope apple --encoders pls,pca
     # 汇总（缺省读正式结果；加 --stage pilot 读 pilot 结果）
-    python 02code/86_encoder_hparam_exposure.py --aggregate
+    python code/86_encoder_hparam_exposure.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/86_encoder_hparam_exposure__<范围>__<编码器>__seed<S>[__pilot].xlsx

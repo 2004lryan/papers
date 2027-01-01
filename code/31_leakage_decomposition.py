@@ -20,9 +20,9 @@ label-aware，审稿人视作教科书 label leakage"。本脚本在同一留一
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/31_leakage_decomposition.py --device auto --stage pilot
+    KMP_DUPLICATE_LIB_OK=TRUE python code/31_leakage_decomposition.py --device auto --stage pilot
     # Formal（CUDA 5 种子）:
-    python 02code/31_leakage_decomposition.py --device cuda --stage formal \
+    python code/31_leakage_decomposition.py --device cuda --stage formal \
         --seeds 20060515,20041210,19810915,2023,2024
 
 输出文件:
