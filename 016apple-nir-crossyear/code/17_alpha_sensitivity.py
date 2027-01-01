@@ -7,7 +7,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/17_alpha_sensitivity.py --device auto --seeds 50
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/17_alpha_sensitivity.py --device auto --seeds 50
 
 输出文件:
     04outputs/17_alpha_sensitivity-图a.pdf / -fig-a.pdf  — K=5 三折 α 敏感性曲线（主图）

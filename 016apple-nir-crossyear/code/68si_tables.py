@@ -32,8 +32,8 @@
 
 运行方式:
     cd <项目根>
-    python 02code/68si_tables.py            # 重写 SI 中 %% <gen:KEY> … %% </gen:KEY> 之间的表体
-    python 02code/68si_tables.py --check    # 只核对，表体与结果文件不一致时退出码 1
+    python code/68si_tables.py            # 重写 SI 中 %% <gen:KEY> … %% </gen:KEY> 之间的表体
+    python code/68si_tables.py --check    # 只核对，表体与结果文件不一致时退出码 1
 
 输出文件:
     06doc/01manuscript/Supplementary_en.tex（及带生成块的 Supplementary_zh.tex）— 原地替换生成块，靠 git 留底

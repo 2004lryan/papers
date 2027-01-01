@@ -10,7 +10,7 @@ K-shot 产地判别做三类负控：
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/24negctrl.py --device auto --n_perm 1000
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/24negctrl.py --device auto --n_perm 1000
 
 输出文件:
     04outputs/24negctrl-图a.pdf / -fig-a.pdf  — 各折标签置换零分布 + 真实 F1

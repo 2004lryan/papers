@@ -6,7 +6,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/10_loeo_year_foldwise.py --device auto --episodes 2000
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/10_loeo_year_foldwise.py --device auto --episodes 2000
 
 输出文件:
     04outputs/10_loeo_year_foldwise-图a.pdf / -fig-a.pdf  — 三折 K-Shot F1 曲线（折内编码器）

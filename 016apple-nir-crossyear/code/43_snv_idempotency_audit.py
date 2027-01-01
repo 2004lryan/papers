@@ -10,7 +10,7 @@ claim-audit 零上下文臂据此只能判 missing_evidence。本脚本把该审
 
 运行方式:
     cd <项目根>
-    python 02code/43_snv_idempotency_audit.py
+    python code/43_snv_idempotency_audit.py
 
 输出:
     04outputs/43_snv_idempotency_audit.xlsx

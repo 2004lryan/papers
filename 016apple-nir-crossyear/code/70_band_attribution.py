@@ -25,7 +25,7 @@
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/70_band_attribution.py
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/70_band_attribution.py
 
 输出文件:
     04outputs/70_band_attribution.xlsx — 表a 逐年逐条件宏 F1（种子×折）；表b 逐年逐条件分块重要性；

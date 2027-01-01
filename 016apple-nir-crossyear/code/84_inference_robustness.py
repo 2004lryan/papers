@@ -76,8 +76,8 @@
 
 运行方式:
     cd <项目根>
-    python 02code/84_inference_robustness.py                                # 自助 2000 次
-    python 02code/84_inference_robustness.py --n_boot 2000 --seed 20060515  # --seed 只管表d 的簇自助
+    python code/84_inference_robustness.py                                # 自助 2000 次
+    python code/84_inference_robustness.py --n_boot 2000 --seed 20060515  # --seed 只管表d 的簇自助
 
 输出文件:
     04outputs/84_inference_robustness.xlsx — 表a 留一数据集；表b 符号翻转检验；表c 逐留出域；

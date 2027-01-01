@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
-title: "Evaluation leakage through learnt components in cross-domain Vis-NIR classification: apple origin and five public data sets"
+title: "Test-set tuning and sample reuse inflate scores in cross-domain spectroscopic classification: An evaluation on 15 public datasets"
 authors:
   - family-names: Li
     given-names: Panlin
@@ -24,4 +24,4 @@ authors:
     orcid: "https://orcid.org/0000-0003-0615-9402"
 repository-code: "https://github.com/2004lryan/papers/tree/main/016apple-nir-crossyear"
 license: MIT
-date-released: "2026-09-25"
+date-released: "2027-01-01"

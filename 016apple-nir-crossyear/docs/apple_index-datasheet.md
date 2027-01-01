@@ -1,7 +1,7 @@
 # 数据集卡：apple_index.csv
 
 ## 数据来源与许可
-同 all_9elements（XJAU 受限获取）。苹果粒度索引表。
+同 all_9elements（XJAU 自采，如有需要可联系通讯作者）。苹果粒度索引表。
 
 ## 完整性校验
 - SHA-256: e6e73a9032a85313ca09539a80be458117f44d3f98a308e2483a3bbe11b0a7fb

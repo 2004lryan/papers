@@ -26,7 +26,7 @@
 
 运行方式:
     cd <项目根>
-    python 02code/94_mango_data_facts.py --data_root <公开数据根目录>
+    python code/94_mango_data_facts.py --data_root <公开数据根目录>
 
 复用:
     90 号         MANGO_CSV、MANGO_SHA256、META_STR_COLS、POINT_KEYS、REGIONS、SHARED_CULTIVARS

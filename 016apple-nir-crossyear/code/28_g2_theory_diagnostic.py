@@ -10,7 +10,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/28_g2_theory_diagnostic.py --device auto
+    KMP_DUPLICATE_LIB_OK=TRUE python code/28_g2_theory_diagnostic.py --device auto
 
 输出文件:
     04outputs/28_g2_theory_diagnostic.xlsx  — 条件诊断表 + 有限K仿真表

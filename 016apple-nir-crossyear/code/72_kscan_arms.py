@@ -21,11 +21,11 @@
 运行方式:
     cd <项目根>
     # 每个正式种子一次（CUDA，须先有 64 号 Formal 的 three_year canonical 编码器）
-    python 02code/72_kscan_arms.py --device cuda --stage formal --seed 20060515
+    python code/72_kscan_arms.py --device cuda --stage formal --seed 20060515
     # 同仪器两年设计（须先有 64 号 Formal 的 two_year canonical 编码器；输出文件名带 two_year 段）
-    python 02code/72_kscan_arms.py --device cuda --stage formal --seed 20060515 --design two_year
+    python code/72_kscan_arms.py --device cuda --stage formal --seed 20060515 --design two_year
     # 五个种子都有之后聚合（需 71 号结果表）
-    python 02code/72_kscan_arms.py --aggregate
+    python code/72_kscan_arms.py --aggregate
 
 输出文件:
     04outputs/formal_seeds/72_kscan__seed<S>[__pilot].xlsx — 逐折逐 K 逐臂的宏 F1 均值与情节 SD

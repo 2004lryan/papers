@@ -1,4 +1,4 @@
-# Core dependencies for the cross-year apple-origin evaluation code.
+# Core dependencies of the evaluation code.
 # Python 3.13. Versions pinned to those used for the reported results.
 numpy==2.2.6
 pandas==2.3.2
@@ -8,6 +8,10 @@ statsmodels==0.14.6
 torch==2.8.0
 matplotlib==3.10.5
 openpyxl>=3.1          # xlsx result tables (pandas ExcelWriter engine)
+joblib                 # parallel loops (scripts 101, 103, 106)
+pyreadr                # RData file of the cassava dataset (script 107)
+pyarrow                # parquet files of the gasoline and urine datasets (script 107)
 
 # Optional — experiment tracking (code falls back to offline/no-op if absent)
 # wandb==0.26.1
+# cleanlab              # confident learning of the earlier analysis (script 41)

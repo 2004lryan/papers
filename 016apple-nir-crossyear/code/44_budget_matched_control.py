@@ -23,7 +23,7 @@
 
 运行方式（每次一个预算 × 一个种子，Formal 阶段强制 CUDA）:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/44_budget_matched_control.py \
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/44_budget_matched_control.py \
         --device cuda --stage formal --episodes 2000 --seed 20060515
 
 输出文件:

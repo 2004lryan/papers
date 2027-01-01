@@ -7,9 +7,9 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/24_crossdataset_leakage.py --device auto --stage pilot
+    KMP_DUPLICATE_LIB_OK=TRUE python code/24_crossdataset_leakage.py --device auto --stage pilot
     # Formal（CUDA 5 种子）:
-    python 02code/24_crossdataset_leakage.py --device cuda --stage formal \
+    python code/24_crossdataset_leakage.py --device cuda --stage formal \
         --seeds 20060515,20041210,19810915,2023,2024
     # 敏感性（非默认设置写到带后缀的工作簿，不覆盖主结果）:
     #   --class_cap 0            不设 6 类上限，评估全部合法类

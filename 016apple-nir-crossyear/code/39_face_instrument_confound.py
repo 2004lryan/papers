@@ -18,7 +18,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/39_face_instrument_confound.py
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/39_face_instrument_confound.py
 
 输出文件:
     04outputs/39_face_instrument_confound-图a.pdf / -fig-a.pdf  — 面位×α 消融（面位对齐救不回来）

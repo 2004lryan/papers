@@ -41,9 +41,9 @@
 
 运行方式（每次一个设计 × 一个变体 × 一个种子，Formal 阶段强制 CUDA）:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/64_leakage_controls.py \
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/64_leakage_controls.py \
         --device cuda --stage formal --design three_year --data_variant canonical --seed 20060515
-    python 02code/64_leakage_controls.py --aggregate          # 聚合 formal_seeds 下已有的全部格子
+    python code/64_leakage_controls.py --aggregate          # 聚合 formal_seeds 下已有的全部格子
     加 --reuse_ckpt：模型卡与本次设定逐项一致、权重 SHA-256 与卡上记录相符的编码器直接载入，不重训
     （给已跑完的格子补新臂时用；评估照常全部重做）。再加 --new_arms R_ckpt：只有列出的臂允许训练，
     其余臂复用不上即报错停止，已落盘的正式编码器不会被重训覆盖

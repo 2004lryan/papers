@@ -10,13 +10,18 @@
 *.lan
 *.raw
 *.dat
-# Apple NIR spectra (XJAU restricted-access; data cards only in this repo)
+# Apple NIR spectra (not in this repo; data cards only)
 data/processed/*.csv
 data/processed/*.parquet
 data/*.xlsx
 data/*.csv
-# generated intermediate tables
-outputs/*.csv
+# generated intermediate tables and prepared spectra
+*.csv
+*.csv.gz
+*.npz
+*.npy
+*.parquet
+*.RData
 
 # ─── Model weights / large binaries ─────────────────────────────────
 *.pkl

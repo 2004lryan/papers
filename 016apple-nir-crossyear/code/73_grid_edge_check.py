@@ -20,7 +20,7 @@
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/73_grid_edge_check.py
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/73_grid_edge_check.py
 
 输出文件:
     04outputs/73_grid_edge_check.xlsx — 表a 逐格外推结果；表b 按方法与 K 汇总（换用格数、三折均值变化）；compute

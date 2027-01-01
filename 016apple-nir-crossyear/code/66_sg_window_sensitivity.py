@@ -34,7 +34,7 @@
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/66_sg_window_sensitivity.py --workers 6
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/66_sg_window_sensitivity.py --workers 6
 
 输出文件:
     04outputs/66_sg_window_sensitivity.xlsx          — 质控清单、变体定义、自校验、域差距、K-Shot 结果

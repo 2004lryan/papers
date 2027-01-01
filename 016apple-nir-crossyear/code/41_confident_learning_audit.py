@@ -32,7 +32,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/41_confident_learning_audit.py
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/41_confident_learning_audit.py
 
 输出文件:
     04outputs/41_confident_learning_audit-图a.pdf / -fig-a.pdf  — 各年份×产地可疑标签率

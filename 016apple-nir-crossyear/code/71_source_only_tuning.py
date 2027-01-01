@@ -26,7 +26,7 @@
 
 运行方式:
     cd <项目根>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/71_source_only_tuning.py
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/71_source_only_tuning.py
 
 输出文件:
     04outputs/71_source_only_tuning.xlsx — 表a 逐种子逐折逐 K 的所选超参数与宏 F1；表b 三折均值汇总

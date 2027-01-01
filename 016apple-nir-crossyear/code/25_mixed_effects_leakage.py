@@ -9,9 +9,9 @@
 
 运行方式:
     cd <project root>
-    python 02code/25_mixed_effects_leakage.py
+    python code/25_mixed_effects_leakage.py
     # 敏感性：用 24 号脚本某个带后缀工作簿（如 cap0、buf10-indianpines_spatial）里的数据集替换主结果中的同名数据集
-    python 02code/25_mixed_effects_leakage.py --variant buf10_indianpines_spatial
+    python code/25_mixed_effects_leakage.py --variant buf10_indianpines_spatial
 
 苹果逐折 Δ 的来源:
     04outputs/64_leakage_controls.xlsx 的「对照汇总」（three_year / canonical / α=0，Formal 5 种子）。

@@ -18,8 +18,8 @@
 
 运行方式:
     cd <项目根>
-    python 02code/76_target_tuning_leakage.py --seed 20060515      # 每个正式种子一次（纯 CPU）
-    python 02code/76_target_tuning_leakage.py --aggregate            # 五个种子都有之后汇总并自检
+    python code/76_target_tuning_leakage.py --seed 20060515      # 每个正式种子一次（纯 CPU）
+    python code/76_target_tuning_leakage.py --aggregate            # 五个种子都有之后汇总并自检
 
 输出文件:
     04outputs/formal_seeds/76_target_tuning__seed<S>.xlsx — 逐设计逐折逐 K 的所选超参数与目标宏 F1

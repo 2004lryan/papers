@@ -22,8 +22,8 @@
 
 运行方式:
     cd <项目根>
-    python 02code/75_leakage_generality_summary.py                 # 正式结果（5 个正式种子）
-    python 02code/75_leakage_generality_summary.py --stage pilot   # 只读 pilot 结果（种子 2004），检查流程
+    python code/75_leakage_generality_summary.py                 # 正式结果（5 个正式种子）
+    python code/75_leakage_generality_summary.py --stage pilot   # 只读 pilot 结果（种子 2004），检查流程
 
 输出文件:
     04outputs/75_leakage_generality_summary.xlsx（--stage pilot 时文件名加 __pilot）

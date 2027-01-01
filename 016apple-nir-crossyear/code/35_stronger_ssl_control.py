@@ -12,9 +12,9 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE python 02code/35_stronger_ssl_control.py --device auto --stage pilot
+    KMP_DUPLICATE_LIB_OK=TRUE python code/35_stronger_ssl_control.py --device auto --stage pilot
     # Formal（CUDA 5 种子）:
-    python 02code/35_stronger_ssl_control.py --device cuda --stage formal \
+    python code/35_stronger_ssl_control.py --device cuda --stage formal \
         --seeds 20060515,20041210,19810915,2023,2024
 
 输出文件:

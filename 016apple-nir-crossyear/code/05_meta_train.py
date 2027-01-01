@@ -3,7 +3,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/05_meta_train.py --device auto --episodes 3000
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/05_meta_train.py --device auto --episodes 3000
 
 输出文件:
     04outputs/05_meta_train-图a.pdf / -fig-a.pdf  — 训练/验证 损失与准确率曲线

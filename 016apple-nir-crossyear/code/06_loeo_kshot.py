@@ -8,7 +8,7 @@
 
 运行方式:
     cd <project root>
-    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python 02code/06_loeo_kshot.py --device auto
+    KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1 python code/06_loeo_kshot.py --device auto
 
 输出文件:
     04outputs/06_loeo_kshot-图a.pdf / -fig-a.pdf  — 三折 LOEO-Year K-Shot Macro-F1 曲线
